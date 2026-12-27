@@ -223,14 +223,26 @@ function createApp() {
     res.json({ league, name, points: h.points, rates: h.rates, summary: history.getSummary(league) });
   });
 
-  // Preco no trade oficial (sob demanda; cache + fila com rate-limit)
+  // Preco no trade oficial (sob demanda; cache + fila com rate-limit).
+  // kind=skill|support + level=N: gema do Runeshape (busca por tipo, com filtro de nivel para skill).
   app.get('/api/trade', async (req, res, next) => {
     try {
       const league = String(req.query.league || '').trim();
       const name = String(req.query.name || '').trim();
       if (!league || !name) return res.status(400).json({ error: 'league e name obrigatorios', code: 'BAD_REQUEST' });
+      const kind = String(req.query.kind || '').trim().toLowerCase();
+      if (kind && kind !== 'skill' && kind !== 'support') {
+        return res.status(400).json({ error: 'kind invalido (use skill ou support)', code: 'BAD_REQUEST' });
+      }
+      let level = null;
+      if (req.query.level !== undefined && req.query.level !== '') {
+        level = Number(req.query.level);
+        if (!Number.isInteger(level) || level < 1 || level > 100) {
+          return res.status(400).json({ error: 'level invalido', code: 'BAD_REQUEST' });
+        }
+      }
       const snap = await ninja.getSnapshot(league);
-      const data = await trade.getTradePrice(league, name, snap, { force: req.query.refresh === '1', lineKey: String(req.query.line || '') });
+      const data = await trade.getTradePrice(league, name, snap, { force: req.query.refresh === '1', lineKey: String(req.query.line || ''), kind, level });
       res.json(data);
     } catch (e) { next(e); }
   });

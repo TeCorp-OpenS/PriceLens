@@ -23,6 +23,14 @@
   var QTY_ONLY_RE = /^([0-9OolIiL]{1,3})\s*[xX\u00d7*\u2715\u2716]$/;
   var BAD_QTY_RE = /^(\S{1,2})\s*[xX\u00d7]\s+(\S.*)$/;
 
+  // Recompensas do Runeshape que sao gemas (nao tem preco no poe.ninja; sao precificadas pelo trade oficial):
+  //   "Skill Level 20: Rain of Blades" (skill com nivel, nivel com O/l/I do OCR)
+  //   "Skill: Voltaic Barrier"          (skill sem nivel no print)
+  //   "Support: Runic Infusion"         (gema de suporte)
+  var GEM_SKILL_LEVEL_RE = /^ski+l+\s+leve?l\s+([0-9OolIiL]{1,2})\s*[:\-;.,|]?\s*(\S.*)$/i;
+  var GEM_SKILL_RE = /^ski+l+\s*[:\-;.,|]\s*(\S.*)$/i;
+  var GEM_SUPPORT_RE = /^sup+p[o0]rt\s*[:\-;.,|]\s*(\S.*)$/i;
+
   function parseQtyToken(token) {
     var s = String(token || '');
     if (!s) return 0;
@@ -221,6 +229,40 @@
         } else if (badName) {
           unmatched.push({ qty: null, rawName: badName, raw: line });
         }
+        continue;
+      }
+
+      // Gemas do Runeshape (Skill Level N: X / Skill: X / Support: X): o nome depois do prefixo
+      // e comparado com o indice; o reward leva `gem: { kind, level }` para o trade oficial.
+      var gem = null;
+      var gemName = '';
+      var gm;
+      var gmLv = GEM_SKILL_LEVEL_RE.exec(line);
+      if (gmLv) {
+        gem = { kind: 'skill', level: parseQtyToken(gmLv[1]) || null };
+        gemName = gmLv[2];
+      } else if ((gm = GEM_SUPPORT_RE.exec(line))) {
+        gem = { kind: 'support', level: null };
+        gemName = gm[1];
+      } else if ((gm = GEM_SKILL_RE.exec(line))) {
+        gem = { kind: 'skill', level: null };
+        gemName = gm[1];
+      }
+      if (gem) {
+        pendingQty = 0;
+        gemName = gemName.replace(/^[\s\-\u2013\u2014:]+/, '').trim();
+        var gHit = gemName ? matchName(gemName, index, threshold) : null;
+        if (!gHit) {
+          if (gemName) unmatched.push({ qty: null, rawName: gemName, raw: line });
+          continue;
+        }
+        var gk = 'gem|' + gem.kind + '|' + (gem.level || '') + '|' + normalizeName(gHit.name);
+        if (seen[gk]) continue;
+        seen[gk] = true;
+        rewards.push({
+          qty: 1, qtyExplicit: false, name: gHit.name, rawName: gemName, raw: line,
+          score: gHit.score, exact: gHit.exact, gem: gem
+        });
         continue;
       }
 

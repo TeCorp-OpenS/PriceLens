@@ -4,11 +4,13 @@
 
 > Só **tabela de preços** e contexto de receita — o app não calcula lucro nem faz ranking de "melhor combinação". No "Do print" cada recompensa aparece com o preço unitário na moeda escolhida e, quando a quantidade é **2× ou mais**, também o **total daquela linha** (quantidade × preço unitário). Não há soma entre linhas.
 
-> **Novidades da v1.1.0:** busca global do poe.ninja (todos os itens do exchange + itens únicos, com menu lateral General / Equipment / Atlas) e atalho padrão do item copiado trocado para **`Alt+C`** (não conflita com o Exiled Exchange 2). O app era antes chamado RunePricer; o código, o executável e a pasta de dados usam **PriceLens** (`pricelens`, `%APPDATA%\PriceLens`).
+> **Novidades da v1.2.0:** as **skills e supports do runeshape** que aparecem no print (`Skill Level 20: Rain of Blades`, `Skill: Voltaic Barrier`, `Support: Runic Infusion`…) agora são reconhecidas e **precificadas pelo trade oficial** (menor anúncio + mediana), com fila para respeitar o limite da GGG e cache em disco de **24h** por gema. Veja [Gemas no print](#gemas-no-print).
+>
+> Desde a v1.1.0: busca global do poe.ninja (todos os itens do exchange + itens únicos, com menu lateral General / Equipment / Atlas) e atalho padrão do item copiado em **`Alt+C`** (não conflita com o Exiled Exchange 2). O app era antes chamado RunePricer; o código, o executável e a pasta de dados usam **PriceLens** (`pricelens`, `%APPDATA%\PriceLens`).
 
 ## Baixar e rodar (Windows, sem terminal)
 
-1. Abra **[Releases](https://github.com/TeCorp-OpenS/PriceLens/releases)** e baixe `PriceLens-1.1.0-win-x64.zip`.
+1. Abra **[Releases](https://github.com/TeCorp-OpenS/PriceLens/releases)** e baixe `PriceLens-1.2.0-win-x64.zip`.
 2. Extraia o ZIP em qualquer pasta (ex.: `C:\Jogos\PriceLens`) e dê dois cliques em **`PriceLens.exe`**. Não tem instalador: é só extrair e rodar.
 3. O overlay abre no canto direito da tela já mostrando a tabela de preços; um ícone de lupa (**lente**) aparece na **bandeja** (ao lado do relógio).
 
@@ -69,17 +71,29 @@ Os padrões do PriceLens **não conflitam com o Exiled Exchange 2** (`Ctrl+D`, `
 2. Aperte **`Ctrl+Alt+S`**, clique no botão **Print** (ao lado de "Colar") ou use **Do print** no menu da bandeja.
 3. O overlay **some por um instante**, o PriceLens captura **uma vez** o monitor onde o overlay está, mostra o overlay de volta e roda o **OCR local** (leva ~1 s).
 4. A aba **Do print** lista as recompensas reconhecidas na ordem em que aparecem na tela, com a quantidade (`6×`), o preço na moeda escolhida (Divine/Exalted/Chaos), selo **baixa liquidez** quando o volume é < 1 div e selo **sem preço** quando o item não tem cotação no poe.ninja. Clique em uma linha para abrir o card completo (gráfico, trade oficial, receitas).
+   - **Skills e supports do Runeshape** (`Skill Level 20: Rain of Blades`, `Skill: Voltaic Barrier`, `Support: Runic Infusion`, `Support: Fist of Kalguur`…) não existem no poe.ninja: elas aparecem com o selo **gema** e são precificadas pelo **trade oficial** (menor anúncio em destaque, mediana dos mais baratos logo abaixo e selo **trade oficial**). Veja [Gemas no print](#gemas-no-print) abaixo.
 5. **Total por linha (2× ou mais)**: quando a linha tem quantidade 2 ou maior, o valor em destaque é o **total daquela linha** (quantidade × preço unitário), com uma tag `TOTAL` e, logo abaixo, `6× 2,62 ex cada`. A linha de baixo do nome mostra o total nas outras moedas (`total ≈ … div · … chaos`). Linhas com `1×`, `?×` ou sem preço continuam mostrando só o preço unitário. **Não há soma entre linhas** — se o print tiver duas linhas do mesmo item (ex.: `6×` e `4× Armourer's Scrap`), cada uma mostra o próprio total.
 
 Detalhes importantes:
 
 - **1 ação manual = 1 captura + 1 leitura.** Cada clique em **Print** (ou "Ler de novo") e cada toque no atalho faz exatamente uma captura de tela e uma leitura de OCR. Segurar o atalho não dispara capturas repetidas. O app **não monitora a tela** em timer/loop nem lê memória/arquivos do jogo.
-- **Nada sai da sua máquina.** O PNG vive só na memória (vira um arquivo temporário durante o OCR e é apagado em seguida); ele não é salvo nem enviado para servidor nenhum. Só os **nomes reconhecidos** são usados para procurar o preço no snapshot do poe.ninja que o app já carregou — o trade oficial só é consultado se você abrir o card de um item.
+- **Nada sai da sua máquina.** O PNG vive só na memória (vira um arquivo temporário durante o OCR e é apagado em seguida); ele não é salvo nem enviado para servidor nenhum. Só os **nomes reconhecidos** são usados para procurar o preço no snapshot do poe.ninja que o app já carregou. O trade oficial é consultado quando você abre o card de um item e, para as **gemas** (skills/supports) do print, uma vez por gema a cada 24h (cache em disco; veja [Gemas no print](#gemas-no-print)).
 - **OCR do Windows.** A leitura usa o `Windows.Media.Ocr` (nativo do Windows 10/11, via `scripts/win-ocr.ps1`), então não baixa modelo nem precisa de internet. O script prefere um pacote em inglês (`en-US`/`en-GB`); se não houver, usa o idioma do Windows (no teste com só `pt-BR` instalado, os nomes em inglês foram lidos certos). Para instalar o inglês com OCR: Configurações → Hora e idioma → Idioma e região → adicionar English (United States) → opções de idioma → *Optical character recognition*.
 - **Tolerância a erros de OCR.** O texto lido é comparado com todos os nomes conhecidos (dataset + poe.ninja), aceitando pequenos erros (`Armourer’s Scrap`, `Artificers Orb`, `B1ades`). Na quantidade, `O`/`o` valem `0` e `I`/`l`/`L`/`i` valem `1` (`1Ox` ou `lOx` = `10x`). Em painéis de pergaminho (fonte com serifa), o `1x` costuma ser lido como **`IX`/`Ix`/`lX`** — o app entende como `1×` (veja o `exemplo2.png`). Linhas com `Nx` que não casam com nenhum item vão para **Linhas não reconhecidas**; linhas soltas da tela (HUD, objetivos, "GAME PAUSED") são ignoradas. As seções recolhíveis **Linhas não reconhecidas** e **Texto lido no print** mostram exatamente o que o OCR leu, para conferência.
 - **Sem quantidade ou quantidade ilegível**: se a linha for só o nome de um item conhecido, ele é listado como `1×`; se o token de quantidade for ilegível (`Gx …`, `Ox …`), o item **continua aparecendo** com `?×` e o preço unitário visível (a linha não é descartada, e como a quantidade é desconhecida não há total).
 - **Quando não reconhece nada**: a aba mostra "Nenhuma recompensa reconhecida neste print" e o texto lido; confira se a lista está na tela em inglês, sem nada por cima, e tente de novo.
 - **Amostras reais** (usadas no desenvolvimento e nos testes, **não** versionadas): `data/samples/exemplo.png` (2560×1080, lista escura com `6x Blacksmith's Whetstone`, `6x Arcanist's Etcher`, `6x Armourer's Scrap`, `4x …`), `data/samples/exemplo2.png` (painel de pergaminho "Runeshape Combinations" com 10 recompensas, onde `1x` é lido como `IX`) e `data/samples/exemplo3.png` (painel de pergaminho com 6 runas Warding, `1x` lido como `IX`/`lx`) são os prints usados para calibrar o OCR e os testes de interpretação (os testes de `RewardText` usam as linhas reais lidas por OCR nesses prints; os PNGs ficam só localmente e não são versionados).
+
+### Gemas no print
+
+As recompensas `Skill Level N: X`, `Skill: X` e `Support: X` são **gemas** (skills e supports do Runeshape). O poe.ninja não tem preço para elas, então o PriceLens consulta o **trade oficial** por tipo (`type` = nome da gema):
+
+- **Skill com nível** (`Skill Level 20: Rain of Blades`): busca com filtro `gem_level` igual ao nível lido. Se não houver anúncio nesse nível, refaz a busca sem o filtro e marca **outro nível**.
+- **Skill sem nível** (`Skill: X`) e **supports** (`Support: X`): busca sem filtro de nível (supports não têm nível).
+- **O que aparece**: o **menor anúncio** em destaque, a **mediana (top N)** logo abaixo, o número de anúncios online e o selo **trade oficial**. O nome usado na busca é o nome canônico do dataset (ex.: `Fist Of Kalguur`), que é a grafia que o trade aceita.
+- **Fila e limite**: cada gema gasta 2 requisições (busca + anúncios) e as consultas saem uma por vez na mesma fila espaçada do trade (~6s por gema; 6 gemas ≈ 40s). A lista mostra `consultando o trade…` e preenche cada linha quando o preço chega. Em `429`, espera o `Retry-After` e tenta de novo (até 3 vezes).
+- **Cache de 24h em disco** (`gem-prices.json` na pasta de dados): a mesma gema (liga + tipo + nível + status) não gera nova requisição por 24h, inclusive depois de fechar o app. No card, o botão **Atualizar** (no bloco do trade) ignora o cache e consulta de novo.
+- **No card**: ao abrir uma gema pelo print (ou pela busca/tabela Runeshape), o preço do trade vira o preço principal do card, com selo **trade oficial** e o bloco do trade completo abaixo.
 
 ### Na interface
 
@@ -114,10 +128,10 @@ npm start        # overlay Electron + servidor local
 ### Gerar o ZIP portátil (Release)
 
 ```powershell
-npm run dist     # electron-builder --win zip --x64 -> dist/PriceLens-1.1.0-win-x64.zip
+npm run dist     # electron-builder --win zip --x64 -> dist/PriceLens-1.2.0-win-x64.zip
 ```
 
-O ZIP tem o `PriceLens.exe` na raiz e os arquivos de runtime em `resources/app` (Electron + servidor + front-end + dataset + `scripts/win-ocr.ps1` + `config.json` de fábrica). Ao extrair com "Extrair tudo" o Windows cria a pasta `PriceLens-1.1.0-win-x64\` com tudo dentro. O empacotamento usa `asar: false` de propósito: o script `win-ocr.ps1` precisa ficar legível no disco para o PowerShell do Windows executar o OCR.
+O ZIP tem o `PriceLens.exe` na raiz e os arquivos de runtime em `resources/app` (Electron + servidor + front-end + dataset + `scripts/win-ocr.ps1` + `config.json` de fábrica). Ao extrair com "Extrair tudo" o Windows cria a pasta `PriceLens-1.2.0-win-x64\` com tudo dentro. O empacotamento usa `asar: false` de propósito: o script `win-ocr.ps1` precisa ficar legível no disco para o PowerShell do Windows executar o OCR.
 
 ## Configuração (`config.json`)
 
@@ -157,8 +171,9 @@ O PriceLens foi feito para ficar dentro das regras de overlay da Grinding Gear G
 - **poe.ninja — PoE 2 itens únicos (stash)** (`/poe2/api/economy/stash/current/item/overview`): 9 categorias — Unique Weapons, Unique Armours, Unique Accessories, Unique Flasks, Unique Charms, Unique Jewels, Unique Relics (`UniqueSanctumRelics`), Unique Tablets e Precursor Tablets. Valores em **Divine** (`primaryValue`), com número de anúncios (`listingCount`), variação de 7 dias (`sparkLine.totalChange`, ignorando pontos `null`), tipo base, `variant`, `corrupted` e nível requerido. Linhas com o mesmo nome viram um item só com `lines[]` (seletor no card); o preço exibido na busca/tabela é o da linha mais barata. O poe.ninja estima esses preços a partir dos anúncios do trade oficial.
 - **Trade oficial (trade2)** (`/api/trade2/search/poe2/{liga}` + `/fetch`): consultado **sob demanda** só para o item aberto no card, filtrando `status` (`online` por padrão; `any`/"Qualquer status" em Ajustes) e ordenando por preço. Os anúncios vêm em moedas diferentes (exalted, chaos, divine, regal…); o PriceLens converte todos para Divine usando a tabela de moedas do poe.ninja antes de achar o menor preço e a mediana.
 - **Trade oficial para únicos**: a busca usa `name` (nome do único) + `type` (tipo base); quando a linha é corrompida, adiciona o filtro `corrupted=true`. Se o anúncio não existir no momento, o bloco mostra "Nenhum anúncio online agora" com o link "Abrir no trade".
+- **Trade oficial para gemas (skills/supports do Runeshape)**: a busca usa `type` = nome da gema; para skill com nível, o filtro `misc_filters.filters.gem_level {min,max}`; se não houver anúncio no nível, refaz sem filtro (`levelFallback`). `/api/trade` aceita `kind=skill|support` e `level=N`. O resultado fica em cache no disco (`gem-prices.json`) por 24h; `refresh=1` (botão **Atualizar** no card) ignora o cache. Consultas iguais em andamento são compartilhadas (não duplicam requisições).
 - **Limite da GGG**: sem login o limite é baixo (~5 requisições a cada 15s por IP). As chamadas passam por uma fila única com intervalo mínimo (`tradeMinIntervalMs`), o resultado fica em cache por 10 min e, em `429`, o app mostra o aviso, respeita o `Retry-After` e tenta de novo sozinho. Se consultar muitos itens, colete o `POESESSID` no navegador (F12 → Application → Cookies → `pathofexile.com`) e cole em `poesessid` no `config.json` do usuário.
-- **Sem preço**: itens que não existem no exchange do ninja (por exemplo, runas de entrada como `Volcanic Rune`, `Fire Rune`, ou gemas em níveis específicos) aparecem como **"sem preço no poe.ninja"**. As runas de entrada também não são listáveis no trade (a API responde `Unknown item base type`); o card mostra "Não listável no trade oficial". O app guarda essa resposta negativa por 1h.
+- **Sem preço**: itens que não existem no exchange do ninja (por exemplo, runas de entrada como `Volcanic Rune`, `Fire Rune`, ou gemas em níveis específicos) aparecem como **"sem preço no poe.ninja"**. Skills e supports do Runeshape são precificados pelo **trade oficial** no print e no card. As runas de entrada não são listáveis no trade (a API responde `Unknown item base type`); o card mostra "Não listável no trade oficial". O app guarda essa resposta negativa por 1h (24h para gemas).
 
 ### Avisos sobre os preços
 
@@ -210,7 +225,7 @@ PriceLens/
   LICENSE                 MIT (TeCorp-OpenS) + aviso de fã / GGG
 ```
 
-Em runtime (fora do git, no app empacotado dentro de `%APPDATA%\PriceLens`): `config.json`, `history.json`, `window.json` e o perfil do Chromium.
+Em runtime (fora do git, no app empacotado dentro de `%APPDATA%\PriceLens`): `config.json`, `history.json`, `gem-prices.json` (cache de 24h das gemas do print), `window.json` e o perfil do Chromium.
 
 ## API local
 
@@ -223,7 +238,7 @@ Em runtime (fora do git, no app empacotado dentro de `%APPDATA%\PriceLens`): `co
 | `GET /api/dataset` | dataset completo (324 combos) + índice `items` (nome, tipo, receitas que produz/consome) |
 | `GET /api/prices?league=&refresh=1` | snapshot do ninja: `rates`, `fetchedAt`, `stale`, `failedTypes`, `items[]` (exchange: preço em Divine, volume, `change7d`, `sparkline`; únicos: `kind:'unique'`, `baseType`, `lines[]` com variante/corrompido/preço/anúncios), `groups` (menu lateral General / Equipment / Atlas) e resumo do histórico |
 | `GET /api/history?league=&name=` | pontos do histórico local do item + histórico de cotações |
-| `GET /api/trade?league=&name=&line=&refresh=1` | anúncios do trade oficial: `tradable`, `total`, `listings[]`, `lowest`, `median`, `tradeUrl`; `line` (opcional) escolhe a variante de um item único; erros vêm como `{error, code, retryAfter}` |
+| `GET /api/trade?league=&name=&line=&kind=&level=&refresh=1` | anúncios do trade oficial: `tradable`, `total`, `listings[]`, `lowest`, `median`, `tradeUrl`; `line` (opcional) escolhe a variante de um item único; `kind=skill\|support` e `level=N` (opcionais) consultam uma gema do Runeshape (skill com nível filtra `gem_level`, com `levelFallback` se não houver anúncio no nível); erros vêm como `{error, code, retryAfter}` |
 
 O print, a bandeja, os atalhos globais, "Iniciar com o Windows" e a checagem de atualização **não passam por rota HTTP**: o renderer usa `window.overlayAPI` (IPC do Electron). Para o print, o processo principal esconde o overlay, captura o monitor com `desktopCapturer`, roda o OCR local e devolve as linhas lidas; o PNG nunca é enviado ao servidor Express.
 
@@ -234,7 +249,7 @@ npm test         # testes unitários offline (dataset, parser do clipboard, Rewa
 npm run smoke    # sobe o servidor com config/dados temporários e exercita as rotas com rede real (inclui /api/settings e únicos; gasta rate-limit do trade)
 ```
 
-São 26 testes unitários; cobrem também o snapshot do poe.ninja com itens únicos (agrupamento de variantes, rótulos, preço da linha mais barata), a busca de únicos no trade (`name` + `type` + filtro de corrompido), o histórico por variante, o lookup de `Rarity: Unique` no clipboard e os atalhos padrão sem conflito com o Exiled Exchange 2. Os de `RewardText` cobrem as linhas reais do `exemplo.png`, do `exemplo2.png` e do `exemplo3.png` (quantidades `IX`/`Ix`/`lX`/`lx`/`LX` = `1`, `1Ox`/`lOx` = `10`), erros de OCR (`Gx`, `Ox`, `B1ades`, apóstrofos curvos), linhas desconhecidas/ruído da tela, quantidade em linha separada e repetidas — usando as linhas reais lidas por OCR nesses prints (os PNGs de `data/samples/` são locais e não versionados). O OCR do Windows em si é exercitado no teste visual abaixo (`PRICELENS_CAPTURE_PRINT`).
+São 28 testes unitários; cobrem também o snapshot do poe.ninja com itens únicos (agrupamento de variantes, rótulos, preço da linha mais barata), a busca de únicos no trade (`name` + `type` + filtro de corrompido), o histórico por variante, o lookup de `Rarity: Unique` no clipboard, os atalhos padrão sem conflito com o Exiled Exchange 2 e as gemas do print (linhas `Skill Level N:` / `Skill:` / `Support:`, busca por tipo com filtro de nível, fallback para qualquer nível e cache em disco de 24h com `fetch` simulado). Os de `RewardText` cobrem as linhas reais do `exemplo.png`, do `exemplo2.png` e do `exemplo3.png` (quantidades `IX`/`Ix`/`lX`/`lx`/`LX` = `1`, `1Ox`/`lOx` = `10`), erros de OCR (`Gx`, `Ox`, `B1ades`, apóstrofos curvos), linhas desconhecidas/ruído da tela, quantidade em linha separada e repetidas — usando as linhas reais lidas por OCR nesses prints (os PNGs de `data/samples/` são locais e não versionados). O OCR do Windows em si é exercitado no teste visual abaixo (`PRICELENS_CAPTURE_PRINT`).
 
 ### Teste visual do overlay (opcional, em desenvolvimento)
 

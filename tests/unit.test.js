@@ -316,6 +316,37 @@ test('RewardText: tolera erros de OCR no nome e quantidade ilegivel', () => {
   assert.equal(res.unmatched.length, 0);
 });
 
+test('RewardText: reconhece skills e supports do Runeshape no print (Skill Level N / Skill / Support)', () => {
+  const lines = [
+    'GAME PAUSED',
+    'Runeshape Combinations',
+    'Skill Level 20: Rain of Blades',
+    'Skill Level 2O: Wardbound Minions',
+    'Skill: Voltaic Barrier',
+    'Support: Runic Infusion',
+    'Support: Runic Extraction',
+    'Support: Fist of Kalguur',
+    "1x Saqawal's Rune of Memory",
+    'Support: Coisa Que Nao Existe',
+    'Skill Level 20: Nome Desconhecido',
+  ];
+  const res = RewardText.parseRewardLines(lines, PRINT_NAMES);
+  assert.deepEqual(res.rewards.map((r) => [r.qty, r.name, r.gem && r.gem.kind, r.gem && r.gem.level]), [
+    [1, 'Rain of Blades', 'skill', 20],
+    [1, 'Wardbound Minions', 'skill', 20], // "2O" com letra O do OCR vira 20
+    [1, 'Voltaic Barrier', 'skill', null],
+    [1, 'Runic Infusion', 'support', null],
+    [1, 'Runic Extraction', 'support', null],
+    [1, 'Fist Of Kalguur', 'support', null], // nome canonico do dataset (o trade exige a grafia exata)
+    [1, "Saqawal's Rune of Memory", undefined, undefined],
+  ]);
+  assert.ok(res.rewards.filter((r) => r.gem).every((r) => r.qty === 1 && r.qtyExplicit === false));
+  assert.deepEqual(res.unmatched.map((u) => [u.qty, u.rawName]), [
+    [null, 'Coisa Que Nao Existe'],
+    [null, 'Nome Desconhecido'],
+  ]);
+});
+
 test('RewardText: linhas desconhecidas e ruido da tela nao viram recompensa', () => {
   const lines = [
     'GAME PAUSED',
@@ -499,6 +530,95 @@ test('trade: item unico busca por nome + tipo base e filtra corrompido', () => {
   assert.equal(qc.query.name, 'Mageblood');
   assert.equal(qc.query.type, 'Utility Belt');
   assert.deepEqual(qc.query.filters, { misc_filters: { filters: { corrupted: { option: 'true' } } } });
+});
+
+test('trade: gema busca por tipo, filtra nivel, cai para qualquer nivel e guarda cache em disco 24h', () => {
+  assert.deepEqual(trade._buildGemQuery('Rain of Blades', 'skill', 20, 'online'), {
+    query: { status: { option: 'online' }, type: 'Rain of Blades', filters: { misc_filters: { filters: { gem_level: { min: 20, max: 20 } } } } },
+    sort: { price: 'asc' },
+  });
+  // support nao tem nivel: sem filtro, mesmo que venha level
+  assert.deepEqual(trade._buildGemQuery('Runic Infusion', 'support', 20, 'online'), {
+    query: { status: { option: 'online' }, type: 'Runic Infusion' },
+    sort: { price: 'asc' },
+  });
+  // skill sem nivel no print: sem filtro
+  assert.equal(trade._buildGemQuery('Voltaic Barrier', 'skill', null, 'any').query.filters, undefined);
+  assert.equal(trade._buildGemQuery('Voltaic Barrier', 'skill', null, 'any').query.status.option, 'any');
+
+  // Fluxo completo com fetch simulado (sem rede), config temporaria e cache em disco:
+  //  - busca com gem_level 20 devolve 0 -> refaz sem filtro -> fetch dos anuncios;
+  //  - segunda chamada sai do cache; outro processo (novo require) tambem le do disco sem fetch.
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pricelens-gem-'));
+  try {
+    const cfgFile = path.join(tmp, 'config.json');
+    fs.writeFileSync(cfgFile, JSON.stringify({ tradeMinIntervalMs: 0, tradeMaxListings: 5, tradeStatus: 'online', tradeCacheMinutes: 10 }));
+    const env = { ...process.env, PRICELENS_DATA_DIR: path.join(tmp, 'data'), PRICELENS_CONFIG_FILE: cfgFile };
+    const tradePath = path.join(ROOT, 'server', 'trade.js');
+    const script = (first) => `
+      const calls = [];
+      let searches = 0;
+      global.fetch = async (url, opts) => {
+        const u = String(url);
+        calls.push(u);
+        if (u.includes('/search/poe2/')) {
+          const body = JSON.parse(opts.body);
+          const f = (body.query.filters && body.query.filters.misc_filters && body.query.filters.misc_filters.filters) || {};
+          searches++;
+          const total = f.gem_level ? 0 : 3; // nenhum anuncio nivel 20; 3 em qualquer nivel
+          const res = { id: 'q' + searches, total, result: total ? ['a', 'b', 'c'] : [] };
+          return { ok: true, status: 200, headers: { get: () => null }, text: async () => JSON.stringify(res) };
+        }
+        const res = { result: [
+          { listing: { price: { amount: 1, currency: 'exalted' }, account: { name: 'A' }, indexed: '2026-12-27T00:00:00Z' } },
+          { listing: { price: { amount: 2, currency: 'exalted' }, account: { name: 'B' }, indexed: '2026-12-27T00:00:00Z' } },
+        ] };
+        return { ok: true, status: 200, headers: { get: () => null }, text: async () => JSON.stringify(res) };
+      };
+      const t = require(${JSON.stringify(tradePath)});
+      const snap = { currencyValues: { divine: 1, exalted: 0.5, chaos: 0.04 }, items: [{ name: 'Divine Orb', kind: 'exchange', lines: [] }] };
+      (async () => {
+        const p = { kind: 'skill', level: 20 };
+        // duas chamadas iguais ao mesmo tempo (ex.: print + card aberto junto): 1 consulta so
+        const [a, a2] = await Promise.all([t.getTradePrice('Liga X', 'Rain of Blades', snap, p), t.getTradePrice('Liga X', 'Rain of Blades', snap, p)]);
+        const out = { calls: calls.length, searches, a2cached: a2.cached, a: { total: a.total, lowest: a.lowest, median: a.median, levelFallback: a.levelFallback, cached: a.cached } };
+        ${first ? `const b = await t.getTradePrice('Liga X', 'Rain of Blades', snap, p);
+        out.b = { cached: b.cached, calls: calls.length, listings: b.listings.length };
+        const f = await t.getTradePrice('Liga X', 'Rain of Blades', snap, { kind: 'skill', level: 20, force: true });
+        out.f = { cached: f.cached, calls: calls.length, searches };` : ''}
+        console.log(JSON.stringify(out));
+      })().catch((e) => { console.error(e); process.exit(1); });
+    `;
+    const run = (first) => JSON.parse(execFileSync(process.execPath, ['-e', script(first)], { env, encoding: 'utf8' }).trim().split('\n').pop());
+    const r1 = run(true);
+    assert.equal(r1.searches, 2); // com filtro de nivel (0) + sem filtro (3)
+    assert.equal(r1.calls, 3); // 2 buscas + 1 fetch (as duas chamadas simultaneas dividem a mesma)
+    assert.equal(r1.a2cached, false);
+    assert.equal(r1.a.total, 3);
+    assert.equal(r1.a.levelFallback, true);
+    assert.equal(r1.a.cached, false);
+    assert.equal(r1.a.lowest.div, 0.5); // 1 exalted = 0.5 div
+    assert.equal(r1.a.median, 0.75); // anuncios de 0.5 e 1 div
+    assert.equal(r1.b.cached, true);
+    assert.equal(r1.b.calls, 3); // nao chamou o trade de novo
+    assert.equal(r1.b.listings, 2);
+    // Atualizar (force) ignora o cache e consulta de novo
+    assert.equal(r1.f.cached, false);
+    assert.equal(r1.f.calls, 6);
+    assert.equal(r1.f.searches, 4);
+    // outro processo: cache em disco (gem-prices.json) vale 24h
+    const r2 = run(false);
+    assert.equal(r2.calls, 0);
+    assert.equal(r2.searches, 0);
+    assert.equal(r2.a.cached, true);
+    assert.equal(r2.a.total, 3);
+    assert.ok(fs.existsSync(path.join(tmp, 'data', 'gem-prices.json')));
+    assert.equal(trade.GEM_CACHE_TTL_MS, 24 * 60 * 60 * 1000);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test('history: item unico grava um historico por linha (variante)', () => {

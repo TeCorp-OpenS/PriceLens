@@ -758,6 +758,7 @@ details.usage[open] summary::before { transform: rotate(90deg); }
 .print-summary b { color: var(--gold-strong); }
 .print-summary .sep { color: var(--dim); }
 .print-summary .warn-text b { color: var(--warn); }
+.print-gems-note { margin: 0 0 6px; line-height: 1.4; }
 
 .print-list { display: flex; flex-direction: column; gap: 4px; }
 .print-row {

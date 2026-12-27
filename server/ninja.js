@@ -25,7 +25,7 @@
 const history = require('./history');
 
 const BASE = 'https://poe.ninja/poe2/api/economy';
-const UA = 'PriceLens/1.1 (overlay local de precos para Path of Exile 2; usa a API publica de economia do poe.ninja)';
+const UA = 'PriceLens/1.2 (overlay local de precos para Path of Exile 2; usa a API publica de economia do poe.ninja)';
 
 const EXCHANGE_TYPES = [
   { type: 'Currency', label: 'Currency' },

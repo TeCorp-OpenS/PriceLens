@@ -103,6 +103,13 @@ async function getJson(url) {
     for (const it of ds.json.items) if (byName.has(it.name.toLowerCase())) matched++;
     console.log('cobertura: ' + matched + ' de ' + ds.json.items.length + ' itens do dataset tem preco no ninja');
 
+    // /api/trade: validacao de kind/level das gemas (400 local, sem rede/trade)
+    const badKind = await getJson(url + '/api/trade?league=' + encodeURIComponent(league) + '&name=Rain%20of%20Blades&kind=foo');
+    assert(badKind.status === 400 && badKind.json.code === 'BAD_REQUEST', 'trade: kind invalido deve dar 400');
+    const badLevel = await getJson(url + '/api/trade?league=' + encodeURIComponent(league) + '&name=Rain%20of%20Blades&kind=skill&level=abc');
+    assert(badLevel.status === 400, 'trade: level invalido deve dar 400');
+    console.log('trade validacao ok: kind/level invalidos -> 400');
+
     // trade oficial (1 item, consome 2 requisicoes)
     const trade = await getJson(url + '/api/trade?league=' + encodeURIComponent(league) + '&name=' + encodeURIComponent('Ancient Rune of Blades'));
     if (trade.status === 200 && trade.json.tradable) {

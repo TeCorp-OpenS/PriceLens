@@ -38,9 +38,10 @@
     browse: 'runeshape',
     current: null,
     selectedLine: '',
-    trade: null, tradeSeq: 0,
+    trade: null, tradeSeq: 0, gemContext: null,
     history: { status: 'idle', points: [] },
     print: { status: 'idle', rewards: [], unmatched: [], rawLines: [] },
+    gemPrices: {}, gemSeq: 0,
     settings: {
       info: null, loading: false, error: null, dirty: false,
       saveMsg: '', saveKind: '', hotkeyStatus: null, recording: null, recNote: '',
@@ -96,6 +97,11 @@
   }
   function changeClass(v) { return v == null ? 'flat' : (v > 0.05 ? 'up' : (v < -0.05 ? 'down' : 'flat')); }
   function plural(n, sing, plur) { return Number(n) === 1 ? sing : (plur || sing + 's'); }
+  function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  /** Chave do preco de uma gema do print (skill/support): tipo + nivel + nome. */
+  function gemKeyOf(r) {
+    return (r && r.gem) ? (r.gem.kind + '|' + (r.gem.level || '') + '|' + normKey(r.name)) : '';
+  }
   function fmtTime(iso) {
     var d = iso ? new Date(iso) : new Date();
     return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -444,6 +450,8 @@
     if (!info) { showToast('Item não encontrado: ' + name, 'error'); return; }
     state.current = info;
     state.selectedLine = opts.line || '';
+    // Gema aberta pelo print: leva tipo/nivel para o trade filtrar o nivel da gema.
+    state.gemContext = (opts.gem && opts.gem.kind) ? { name: info.name, kind: opts.gem.kind, level: opts.gem.level || null } : null;
     state.history = { status: 'loading', points: [] };
     hideSuggest();
     var search = $('#search');
@@ -489,18 +497,20 @@
       renderTradeBox();
       return;
     }
-    state.trade = { status: 'loading' };
+    state.trade = { status: 'loading', name: info.name };
     renderTradeBox();
     var line = currentLineFor(info);
     var lineQuery = (isUnique(info.ninja) && line) ? '&line=' + encodeURIComponent(line.key) : '';
+    var gem = (state.gemContext && state.gemContext.name === info.name) ? state.gemContext : null;
+    var gemQuery = gem ? ('&kind=' + encodeURIComponent(gem.kind) + (gem.level ? '&level=' + encodeURIComponent(gem.level) : '')) : '';
     try {
-      var data = await api('/api/trade?league=' + encodeURIComponent(state.league) + '&name=' + encodeURIComponent(info.name) + '&refresh=' + (opts.force ? '1' : '0') + lineQuery);
+      var data = await api('/api/trade?league=' + encodeURIComponent(state.league) + '&name=' + encodeURIComponent(info.name) + '&refresh=' + (opts.force ? '1' : '0') + lineQuery + gemQuery);
       if (seq !== state.tradeSeq || state.current !== info) return;
-      state.trade = { status: 'ok', data: data };
+      state.trade = { status: 'ok', name: info.name, data: data };
     } catch (e) {
       if (seq !== state.tradeSeq || state.current !== info) return;
       state.trade = {
-        status: 'error', error: e.message || 'falha no trade oficial', code: e.code,
+        status: 'error', name: info.name, error: e.message || 'falha no trade oficial', code: e.code,
         retryAfter: e.retryAfter, retryAt: e.retryAfter ? Date.now() + e.retryAfter * 1000 : 0
       };
       if (e.code === 'RATE_LIMITED' && e.retryAfter && e.retryAfter <= 120) {
@@ -569,7 +579,7 @@
     if (unique && categoryLabel(n.type)) badges.push('<span class="badge muted">' + esc(categoryLabel(n.type)) + '</span>');
     else if (n && categoryLabel(n.type || n.category)) badges.push('<span class="badge muted">' + esc(categoryLabel(n.type || n.category)) + '</span>');
     if (n && lowLiquidity(n, line)) badges.push('<span class="badge warn" title="' + esc(lowLiquidityTitle(n)) + '">baixa liquidez</span>');
-    if (!n) badges.push('<span class="badge warn">sem preço no poe.ninja</span>');
+    if (!n) badges.push('<span class="badge warn sem-ninja">sem preço no poe.ninja</span>');
     $('#itemBadges').innerHTML = badges.join('');
 
     renderLineSelector(n, line, cur);
@@ -739,13 +749,68 @@
 
   // ------------------------------------------------------------------ trade box
 
+  /**
+   * Item fora do poe.ninja (gema do Runeshape): usa o trade oficial como preco principal do card
+   * (menor anuncio em destaque + mediana abaixo). Chamado por renderTradeBox a cada mudanca do trade.
+   */
+  function applyTradeAsPrice(item) {
+    if (!item || state.current !== item || item.ninja) return;
+    var t = state.trade;
+    if (!t || t.name !== item.name) return;
+    if (t.status !== 'ok' && t.status !== 'error') return;
+    var priceEl = $('#itemPrice');
+    if (!priceEl) return;
+    if (t.status === 'error') {
+      priceEl.textContent = '—';
+      $('#itemPriceUnit').textContent = '';
+      $('#itemPriceAlt').textContent = 'Trade oficial indisponível';
+      $('#itemPriceMeta').innerHTML = '<span class="dim">' + esc(t.error || 'falha no trade oficial') + '</span>';
+      return;
+    }
+    var d = t.data || {};
+    if (!d.tradable) return; // nao listavel: o preco segue sem poe.ninja e o aviso fica no bloco do trade
+    var cur = state.currency;
+    var unit = CUR[cur].label;
+    var badges = $('#itemBadges');
+    if (badges) {
+      var old = badges.querySelector('.sem-ninja');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (!badges.querySelector('.trade-badge')) {
+        var b = document.createElement('span');
+        b.className = 'badge trade-badge';
+        b.textContent = 'trade oficial';
+        badges.appendChild(b);
+      }
+    }
+    var hasListings = !!(d.listings && d.listings.length);
+    if (hasListings) {
+      priceEl.textContent = fmtPrice(d.lowest.div, cur);
+      $('#itemPriceUnit').textContent = unit;
+      $('#itemPriceAlt').textContent = (d.median != null ? 'mediana (top ' + d.listings.length + '): ' + fmtPrice(d.median, cur) + ' ' + unit : '');
+    } else {
+      priceEl.textContent = '—';
+      $('#itemPriceUnit').textContent = '';
+      $('#itemPriceAlt').textContent = 'Sem anúncio online no trade oficial';
+    }
+    var meta = [];
+    meta.push('<span class="' + (hasListings ? '' : 'warn-text') + '">' + Number(d.total || 0).toLocaleString('pt-BR') + ' ' + plural(d.total || 0, 'anúncio', 'anúncios') + (hasListings ? ' online' : '') + '</span>');
+    if (d.level) {
+      if (d.levelFallback) meta.push('<span class="warn-text">sem anúncio no nível ' + Number(d.level) + ' — mostrando outro nível</span>');
+      else meta.push('<span>gema de nível ' + Number(d.level) + '</span>');
+    }
+    if (d.fetchedAt) meta.push('<span class="dim">trade ' + esc(fmtTime(d.fetchedAt)) + (d.cached ? ' · cache 24h' : '') + '</span>');
+    $('#itemPriceMeta').innerHTML = meta.join('<span class="sep">·</span>');
+  }
+
   function renderTradeBox() {
     var box = $('#tradeBox');
     var item = state.current;
     var t = state.trade;
     if (!item) { box.innerHTML = ''; return; }
+    applyTradeAsPrice(item);
     var cur = state.currency;
     var unit = CUR[cur].label;
+    var refreshBtn = ' <button class="link-btn" data-action="trade-retry" title="Consultar o trade oficial de novo agora (ignora o cache)">Atualizar</button>';
 
     function head(right) {
       return '<div class="box-head"><span class="box-title">Trade oficial</span><span class="muted small">' + (right || '') + '</span></div>';
@@ -783,7 +848,7 @@
       var none = d.total
         ? (d.total + ' ' + plural(d.total, 'anúncio') + ', mas nenhum com preço em moeda reconhecida.')
         : 'Nenhum anúncio online agora.';
-      box.innerHTML = head(stamp) + '<div class="muted small">' + esc(none) + '</div>' + (link ? '<div class="trade-links">' + link + '</div>' : '');
+      box.innerHTML = head(stamp + ' ·' + refreshBtn) + '<div class="muted small">' + esc(none) + '</div>' + (link ? '<div class="trade-links">' + link + '</div>' : '');
       return;
     }
 
@@ -799,7 +864,10 @@
         '</tr>';
     }).join('');
 
-    box.innerHTML = head(d.total + ' ' + plural(d.total, 'anúncio') + ' online · ' + stamp) +
+    box.innerHTML = head(d.total + ' ' + plural(d.total, 'anúncio') + ' online · ' + stamp + ' ·' + refreshBtn) +
+      (d.level ? '<div class="muted small" style="margin-bottom:6px">' + (d.levelFallback
+        ? '<span class="warn-text">⚠ Nenhum anúncio no nível ' + Number(d.level) + ' — mostrando anúncios de qualquer nível.</span>'
+        : 'Filtrado para gemas de nível ' + Number(d.level) + '.') + '</div>' : '') +
       '<div class="trade-summary">' +
         '<div class="stat"><span class="k">Menor anúncio</span><span class="v">' + fmtNum(lowV) + ' <span class="unit-sm">' + unit + '</span></span></div>' +
         '<div class="stat"><span class="k">Mediana (top ' + d.listings.length + ')</span><span class="v">' + fmtNum(medV) + ' <span class="unit-sm">' + unit + '</span></span></div>' +
@@ -1160,6 +1228,7 @@
       error: null
     };
     showView('print');
+    pricifyPrintGems(); // skills/supports do Runeshape: preco pelo trade oficial, em fila
   }
 
   function printRewardRow(r) {
@@ -1176,42 +1245,192 @@
       ? '<span class="print-qty" title="' + esc(qtyTitle) + '">' + r.qty + '×</span>'
       : '<span class="print-qty unknown" title="' + esc(qtyTitle) + '">?×</span>';
 
-    var badges = kindBadge(ds, true);
-    if (n && isUnique(n)) badges += (badges ? ' ' : '') + '<span class="badge muted">' + esc(n.baseType || 'único') + '</span>';
-    if (n && lowLiquidity(n)) {
-      badges += (badges ? ' ' : '') + '<span class="badge warn" title="' + esc(lowLiquidityTitle(n)) + '">baixa liquidez</span>';
-    }
-    if (!n) badges += (badges ? ' ' : '') + '<span class="badge muted">sem preço</span>';
-
-    // Quantidade 2x ou mais: mostra o total da linha (quantidade x preco unitario) em destaque,
-    // com o preco unitario logo abaixo. Quantidade 1x ou ilegivel (?x) continua so com o unitario.
-    var isMulti = !!(n && typeof r.qty === 'number' && r.qty >= 2);
-    var totalDiv = isMulti ? n.price * r.qty : null;
-    var priceHtml;
+    var badges = '';
+    var priceHtml = '';
     var alt = '';
-    if (!n) {
-      priceHtml = '<span class="dim">—</span>';
-    } else if (isMulti) {
-      priceHtml = '<div class="print-total-tag">total</div>' +
-        '<div><span class="price-val">' + fmtPrice(totalDiv, cur) + '</span> <span class="unit-sm">' + unit + '</span></div>' +
-        '<div class="print-unit-price">' + r.qty + '× ' + fmtPrice(n.price, cur) + ' ' + unit + ' cada</div>';
-      var altTotal = altLine(totalDiv, cur);
-      alt = altTotal ? 'total ' + altTotal : '';
-    } else {
-      priceHtml = '<span class="price-val">' + fmtPrice(n.price, cur) + '</span> <span class="unit-sm">' + unit + '</span>';
-      alt = altLine(n.price, cur);
-    }
-    var tip = n ? 'Abrir o card de ' + r.name + ' (preço, gráfico, trade oficial e receitas)' : r.name + ': sem preço no poe.ninja — abrir o card';
+    var hasPrice = false;
+    var gemAttr = '';
 
-    return '<div class="print-row' + (n ? '' : ' unpriced') + '" data-open="' + esc(r.name) + '" title="' + esc(tip) + '">' +
+    if (r.gem) {
+      // Gema do Runeshape (skill/support): preco pelo trade oficial (cache de 24h em disco).
+      var gkey = gemKeyOf(r);
+      var g = state.gemPrices[gkey] || { status: 'loading' };
+      gemAttr = ' data-gem-row="' + esc(gkey) + '" data-gem-kind="' + esc(r.gem.kind) + '" data-gem-level="' + esc(r.gem.level || '') + '"';
+      badges += '<span class="badge">gema</span> <span class="badge muted">' + (r.gem.kind === 'support' ? 'support' : 'skill') + '</span>';
+      if (r.gem.level) badges += ' <span class="badge muted">nível ' + esc(String(r.gem.level)) + '</span>';
+      if (g.status === 'loading') {
+        priceHtml = '<span class="dim">consultando o trade…</span>';
+      } else if (g.status === 'waiting') {
+        var waitSecs = Math.max(0, Math.ceil(((g.retryAt || 0) - Date.now()) / 1000));
+        badges += ' <span class="badge warn">limite do trade</span>';
+        priceHtml = '<span class="dim">tentando de novo em ' + waitSecs + 's…</span>';
+      } else if (g.status === 'error') {
+        badges += ' <span class="badge warn" title="' + esc(g.error || 'falha no trade oficial') + '">trade indisponível</span>';
+        priceHtml = '<span class="dim">—</span>';
+        alt = 'Abra o card e clique em Atualizar para tentar de novo';
+      } else {
+        var gd = g.data || {};
+        if (gd.levelFallback) badges += ' <span class="badge warn" title="Nenhum anúncio no nível ' + esc(String(r.gem.level)) + '; mostrando anúncios de qualquer nível.">outro nível</span>';
+        if (!gd.tradable) {
+          badges += ' <span class="badge muted">não listável no trade</span>';
+          priceHtml = '<span class="dim">—</span>';
+        } else if (!gd.listings || !gd.listings.length) {
+          badges += ' <span class="badge warn">sem anúncio online</span>';
+          priceHtml = '<span class="dim">—</span>';
+        } else {
+          hasPrice = true;
+          priceHtml = '<span class="price-val">' + fmtPrice(gd.lowest.div, cur) + '</span> <span class="unit-sm">' + unit + '</span>' +
+            (gd.median != null ? '<div class="print-unit-price">mediana (top ' + gd.listings.length + '): ' + fmtPrice(gd.median, cur) + ' ' + unit + '</div>' : '');
+          alt = altLine(gd.lowest.div, cur);
+          badges += ' <span class="badge muted">' + Number(gd.total || 0).toLocaleString('pt-BR') + ' ' + plural(gd.total || 0, 'anúncio', 'anúncios') + '</span>';
+          badges += ' <span class="badge muted" title="Menor anúncio do trade oficial; preço guardado em cache por 24h.">trade oficial</span>';
+        }
+      }
+    } else {
+      hasPrice = !!n;
+      badges = kindBadge(ds, true);
+      if (n && isUnique(n)) badges += (badges ? ' ' : '') + '<span class="badge muted">' + esc(n.baseType || 'único') + '</span>';
+      if (n && lowLiquidity(n)) {
+        badges += (badges ? ' ' : '') + '<span class="badge warn" title="' + esc(lowLiquidityTitle(n)) + '">baixa liquidez</span>';
+      }
+      if (!n) badges += (badges ? ' ' : '') + '<span class="badge muted">sem preço</span>';
+
+      // Quantidade 2x ou mais: mostra o total da linha (quantidade x preco unitario) em destaque,
+      // com o preco unitario logo abaixo. Quantidade 1x ou ilegivel (?x) continua so com o unitario.
+      var isMulti = !!(n && typeof r.qty === 'number' && r.qty >= 2);
+      var totalDiv = isMulti ? n.price * r.qty : null;
+      if (!n) {
+        priceHtml = '<span class="dim">—</span>';
+      } else if (isMulti) {
+        priceHtml = '<div class="print-total-tag">total</div>' +
+          '<div><span class="price-val">' + fmtPrice(totalDiv, cur) + '</span> <span class="unit-sm">' + unit + '</span></div>' +
+          '<div class="print-unit-price">' + r.qty + '× ' + fmtPrice(n.price, cur) + ' ' + unit + ' cada</div>';
+        var altTotal = altLine(totalDiv, cur);
+        alt = altTotal ? 'total ' + altTotal : '';
+      } else {
+        priceHtml = '<span class="price-val">' + fmtPrice(n.price, cur) + '</span> <span class="unit-sm">' + unit + '</span>';
+        alt = altLine(n.price, cur);
+      }
+    }
+
+    var tip = r.gem
+      ? (hasPrice ? 'Abrir o card de ' + r.name + ' (trade oficial e receitas)' : r.name + ': abrir o card (trade oficial e receitas)')
+      : (n ? 'Abrir o card de ' + r.name + ' (preço, gráfico, trade oficial e receitas)' : r.name + ': sem preço no poe.ninja — abrir o card');
+
+    return '<div class="print-row' + (hasPrice ? '' : ' unpriced') + '" data-open="' + esc(r.name) + '"' + gemAttr + ' title="' + esc(tip) + '">' +
       '<div class="print-left">' + qtyHtml +
         '<div class="print-info">' +
-          '<div class="cell-name"><span class="name">' + esc(r.name) + '</span>' + badges + '</div>' +
+          '<div class="cell-name"><span class="name">' + esc(r.name) + '</span>' + (badges ? ' ' + badges : '') + '</div>' +
           (alt ? '<div class="print-alt muted small">' + esc(alt) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="print-price">' + priceHtml + '</div>' +
     '</div>';
+  }
+
+  // ------------------------------------------------------------------ print gems (trade oficial)
+
+  function printGemNoteHtml() {
+    var p = state.print || {};
+    var gems = (p.rewards || []).filter(function (r) { return !!r.gem; });
+    if (!gems.length) return '';
+    var total = gems.length, done = 0, errors = 0, pending = 0, waiting = 0;
+    gems.forEach(function (r) {
+      var g = state.gemPrices[gemKeyOf(r)];
+      if (g && g.status === 'ok') done++;
+      else if (g && g.status === 'error') { done++; errors++; }
+      else if (g && g.status === 'waiting') waiting++;
+      else pending++;
+    });
+    var inner;
+    if (pending || waiting) {
+      inner = 'Consultando ' + total + ' ' + plural(total, 'gema', 'gemas') + ' no trade oficial, uma por vez… (' + Math.min(total, done + 1) + ' de ' + total + ')';
+      if (waiting) inner += ' · limite da GGG atingido, aguardando para tentar de novo';
+    } else if (errors) {
+      inner = 'Gemas consultadas no trade oficial · <span class="warn-text">' + errors + ' ' + plural(errors, 'falhou', 'falharam') + '</span> — abra o card e clique em Atualizar para tentar de novo.';
+    } else {
+      inner = 'Gemas precificadas pelo trade oficial (menor anúncio + mediana) · preço guardado em cache por 24h.';
+    }
+    return '<div class="print-gems-note muted small" id="printGemNote">' + inner + '</div>';
+  }
+
+  /** Atualiza so as linhas de gema e a nota de progresso (sem redesenhar a lista toda). */
+  function updatePrintGemUi() {
+    if (state.view !== 'print') return;
+    var box = $('#printBox');
+    if (!box) return;
+    var note = $('#printGemNote', box);
+    var noteHtml = printGemNoteHtml();
+    if (!noteHtml) return;
+    if (note) note.outerHTML = noteHtml;
+    else {
+      var sum = $('.print-summary', box);
+      if (sum) sum.insertAdjacentHTML('afterend', noteHtml);
+    }
+    var rewards = (state.print && state.print.rewards) || [];
+    $$('[data-gem-row]', box).forEach(function (el) {
+      var k = el.getAttribute('data-gem-row');
+      var r = null;
+      for (var i = 0; i < rewards.length; i++) if (gemKeyOf(rewards[i]) === k) { r = rewards[i]; break; }
+      if (r) el.outerHTML = printRewardRow(r);
+    });
+  }
+
+  async function lookupPrintGem(r, seq, league, force) {
+    var key = gemKeyOf(r);
+    var tries = 0;
+    while (true) {
+      if (seq !== state.gemSeq) return null;
+      try {
+        var url = '/api/trade?league=' + encodeURIComponent(league) + '&name=' + encodeURIComponent(r.name) +
+          '&kind=' + encodeURIComponent(r.gem.kind) + (r.gem.level ? '&level=' + encodeURIComponent(r.gem.level) : '') +
+          '&refresh=' + (force ? '1' : '0');
+        var data = await api(url);
+        if (seq !== state.gemSeq) return null;
+        state.gemPrices[key] = { status: 'ok', data: data };
+        updatePrintGemUi();
+        return data;
+      } catch (e) {
+        if (seq !== state.gemSeq) return null;
+        if (e.code === 'RATE_LIMITED' && (e.retryAfter || 60) <= 90 && tries < 3) {
+          tries++;
+          state.gemPrices[key] = { status: 'waiting', retryAt: Date.now() + (e.retryAfter || 60) * 1000 };
+          updatePrintGemUi();
+          await sleep(((e.retryAfter || 60) + 1) * 1000);
+          if (seq !== state.gemSeq) return null;
+          state.gemPrices[key] = { status: 'loading' };
+          updatePrintGemUi();
+          continue;
+        }
+        state.gemPrices[key] = { status: 'error', error: e.message || 'falha no trade oficial', code: e.code };
+        updatePrintGemUi();
+        return null;
+      }
+    }
+  }
+
+  /**
+   * Precos das gemas do print pelo trade oficial: uma consulta por vez (cada gema = 2 requisicoes
+   * ao trade, ~6s na fila). O servidor guarda cada preco em cache de 24h no disco; repetir a mesma
+   * gema nesse periodo sai do cache, sem requisicao.
+   */
+  async function pricifyPrintGems() {
+    var seq = ++state.gemSeq;
+    var p = state.print;
+    var gems = ((p && p.rewards) || []).filter(function (r) { return !!r.gem; });
+    state.gemPrices = {};
+    if (!gems.length) return;
+    var league = state.league;
+    // Sem liga nao ha consulta: marca erro em vez de deixar as linhas em "consultando…" para sempre.
+    gems.forEach(function (r) {
+      state.gemPrices[gemKeyOf(r)] = league ? { status: 'loading' } : { status: 'error', error: 'Sem liga selecionada.' };
+    });
+    updatePrintGemUi();
+    if (!league) return;
+    for (var i = 0; i < gems.length; i++) {
+      if (seq !== state.gemSeq) return;
+      await lookupPrintGem(gems[i], seq, league, false);
+    }
   }
 
   function renderPrint() {
@@ -1273,6 +1492,7 @@
         '<span class="sep">·</span><span>preços em <b>' + esc(unit) + '</b> (mude a moeda no topo)</span>' +
         '<span class="sep">·</span><span>total nas linhas com <b>2× ou mais</b> (quantidade × preço unitário; sem soma entre linhas)</span>' +
       '</div>';
+      html += printGemNoteHtml();
       html += '<div class="print-list">' + rewards.map(printRewardRow).join('') + '</div>';
     } else if (p.status === 'ok') {
       html += '<div class="empty print-empty">' +
@@ -1961,7 +2181,12 @@
       }
 
       var openEl = ev.target.closest('[data-open]');
-      if (openEl) { openItem(openEl.getAttribute('data-open')); return; }
+      if (openEl) {
+        var gkind = openEl.getAttribute('data-gem-kind');
+        var glevel = Number(openEl.getAttribute('data-gem-level')) || null;
+        openItem(openEl.getAttribute('data-open'), gkind ? { gem: { kind: gkind, level: glevel } } : undefined);
+        return;
+      }
 
       var sortEl = ev.target.closest('[data-sort]');
       if (sortEl) { onSort(sortEl.getAttribute('data-sort')); return; }
