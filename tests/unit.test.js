@@ -10,7 +10,9 @@ const RewardText = require('../shared/reward-text.js');
 const dataset = require('../server/dataset.js');
 const history = require('../server/history.js');
 const trade = require('../server/trade.js');
-const { ROOT } = require('../server/config.js');
+const ninja = require('../server/ninja.js');
+const config = require('../server/config.js');
+const { ROOT } = config;
 
 // ------------------------------------------------------------------ dataset
 
@@ -401,4 +403,164 @@ test('fetch-dataset: parser lida com recompensa em <a> e em <span> (item unico a
   assert.equal(combos[322].reward, 'Unique Ring');
   assert.equal(combos[322].rewardKind, 'random-unique');
   assert.equal(combos[323].rewardQty, 2);
+});
+
+// ------------------------------------------------------------------ poe.ninja: exchange + itens unicos
+
+test('ninja: snapshot junta itens unicos em 1 item com linhas (variante / corrompido)', () => {
+  const exchange = {
+    core: { rates: { exalted: 400, chaos: 25 } },
+    items: [{ id: 'c1', name: 'Divine Orb' }],
+    lines: [{ id: 'c1', primaryValue: 1, volumePrimaryValue: 5000, sparkline: { totalChange: 1.5, data: [0, 1.5] } }],
+  };
+  const stashCore = { primary: 'divine', rates: { exalted: 400, chaos: 25 } };
+  const tablets = {
+    core: stashCore,
+    lines: [
+      { id: 1, itemId: 'Abyss Tablet Abyss Tablet Rare', detailsId: 'abyss-tablet-abyss-tablet-rare', name: 'Abyss Tablet', baseType: 'Abyss Tablet', variant: 'Rare', primaryValue: 0.4, listingCount: 9000, corrupted: false, category: 'Tablet', levelRequired: 0, sparkLine: { totalChange: 2, data: [0, null, 2] } },
+      { id: 2, itemId: 'Abyss Tablet Abyss Tablet Normal', detailsId: 'abyss-tablet-abyss-tablet-normal', name: 'Abyss Tablet', baseType: 'Abyss Tablet', variant: 'Normal', primaryValue: 0.3, listingCount: 1700, corrupted: false, category: 'Tablet', levelRequired: 0, sparkLine: { totalChange: -1, data: [0, -1] } },
+    ],
+  };
+  const accessories = {
+    core: stashCore,
+    lines: [
+      { id: 3, itemId: 'Mageblood Utility Belt', detailsId: 'mageblood-utility-belt', name: 'Mageblood', baseType: 'Utility Belt', primaryValue: 450, listingCount: 3000, corrupted: false, category: 'Belt', levelRequired: 55, sparkLine: { totalChange: 8.1, data: [0, 8.1] } },
+    ],
+  };
+  const jewels = {
+    core: stashCore,
+    lines: [
+      { id: 4, itemId: 'Grand Spectrum Ruby', detailsId: 'grand-spectrum-ruby', name: 'Grand Spectrum', baseType: 'Ruby', primaryValue: 38, listingCount: 28, corrupted: true, category: '[Jewel]', sparkLine: {} },
+      { id: 5, itemId: 'Grand Spectrum Emerald', detailsId: 'grand-spectrum-emerald', name: 'Grand Spectrum', baseType: 'Emerald', primaryValue: 4.5, listingCount: 83, corrupted: false, category: '[Jewel]', sparkLine: {} },
+    ],
+  };
+  const snap = ninja._buildSnapshot('Liga X', [
+    { type: 'Currency', kind: 'exchange', json: exchange },
+    { type: 'PrecursorTablets', kind: 'stash', json: tablets },
+    { type: 'UniqueAccessories', kind: 'stash', json: accessories },
+    { type: 'UniqueJewels', kind: 'stash', json: jewels },
+    { type: 'UniqueArmours', kind: 'stash', error: 'timeout' },
+  ]);
+  assert.equal(snap.rates.exalted, 400);
+  assert.equal(snap.failedTypes.length, 1);
+  assert.equal(snap.failedTypes[0].type, 'UniqueArmours');
+
+  const items = new Map(snap.items.map((i) => [i.name, i]));
+  assert.equal(items.get('Divine Orb').kind, 'exchange');
+
+  const tablet = items.get('Abyss Tablet');
+  assert.equal(tablet.kind, 'unique');
+  assert.equal(tablet.type, 'PrecursorTablets');
+  assert.equal(tablet.group, 'atlas');
+  assert.equal(tablet.lines.length, 2);
+  assert.equal(tablet.price, 0.3); // preco do item = linha mais barata
+  assert.deepEqual(tablet.lines.map((l) => l.label), ['Normal', 'Rare']);
+  assert.deepEqual(tablet.lines[0].sparkline, [0, -1]); // null da sparkline descartado
+
+  const gs = items.get('Grand Spectrum');
+  assert.equal(gs.lines.length, 2);
+  assert.equal(gs.group, 'equipment');
+  assert.deepEqual(gs.lines.map((l) => l.label).sort(), ['Emerald', 'Ruby · Corrupted']);
+  const ruby = gs.lines.find((l) => l.corrupted);
+  assert.equal(ruby.baseType, 'Ruby');
+  assert.notEqual(ruby.key, gs.lines.find((l) => !l.corrupted).key);
+
+  const mb = items.get('Mageblood');
+  assert.equal(mb.price, 450);
+  assert.equal(mb.listingCount, 3000);
+  assert.equal(mb.change7d, 8.1);
+  assert.equal(mb.lines[0].key, 'mageblood|mageblood-utility-belt');
+
+  // grupos do menu lateral
+  assert.deepEqual(ninja.GROUPS.map((g) => g.id), ['general', 'equipment', 'atlas']);
+  assert.equal(ninja.GROUPS[0].categories.length, 15);
+  assert.equal(ninja.GROUPS[1].categories.length, 7);
+  assert.equal(ninja.GROUPS[2].categories.length, 2);
+});
+
+test('trade: item unico busca por nome + tipo base e filtra corrompido', () => {
+  const snap = {
+    items: [
+      { name: 'Mageblood', kind: 'unique', baseType: 'Utility Belt', lines: [
+        { key: 'mageblood|mageblood-utility-belt', baseType: 'Utility Belt', corrupted: false },
+        { key: 'mageblood|mageblood-utility-belt-corrupted', baseType: 'Utility Belt', corrupted: true },
+      ] },
+      { name: "Artificer's Orb", kind: 'exchange', baseType: '', lines: [] },
+    ],
+  };
+  const item = trade._findSnapshotItem(snap, 'mageblood');
+  assert.ok(item && item.kind === 'unique');
+  assert.equal(trade._findSnapshotItem(snap, 'nao existe'), null);
+
+  const q = trade._buildUniqueQuery(item, item.lines[0], 'online');
+  assert.deepEqual(q, { query: { status: { option: 'online' }, name: 'Mageblood', type: 'Utility Belt' }, sort: { price: 'asc' } });
+  const qc = trade._buildUniqueQuery(item, item.lines[1], 'any');
+  assert.equal(qc.query.status.option, 'any');
+  assert.equal(qc.query.name, 'Mageblood');
+  assert.equal(qc.query.type, 'Utility Belt');
+  assert.deepEqual(qc.query.filters, { misc_filters: { filters: { corrupted: { option: 'true' } } } });
+});
+
+test('history: item unico grava um historico por linha (variante)', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pricelens-test-'));
+  try {
+    const script = `
+      const h = require(${JSON.stringify(path.join(ROOT, 'server', 'history.js'))});
+      h.recordSnapshot('Liga X', { rates: { exalted: 400, chaos: 25 }, items: [
+        { name: 'Divine Orb', kind: 'exchange', price: 1, volume: 100 },
+        { name: 'Grand Spectrum', kind: 'unique', lines: [
+          { key: 'grand spectrum|grand-spectrum-ruby', price: 38 },
+          { key: 'grand spectrum|grand-spectrum-emerald', price: 4.5 },
+        ] },
+      ] });
+      const a = h.getHistory('Liga X', 'grand spectrum|grand-spectrum-ruby');
+      const b = h.getHistory('Liga X', 'grand spectrum|grand-spectrum-emerald');
+      const c = h.getHistory('Liga X', 'Divine Orb');
+      console.log(JSON.stringify({ a: a.points, b: b.points, c: c.points }));
+    `;
+    const out = execFileSync(process.execPath, ['-e', script], {
+      env: { ...process.env, PRICELENS_DATA_DIR: tmp },
+      encoding: 'utf8',
+    });
+    const res = JSON.parse(out.trim().split('\n').pop());
+    assert.equal(res.a.length, 1);
+    assert.equal(res.a[0].p, 38);
+    assert.equal(res.b[0].p, 4.5);
+    assert.equal(res.c[0].p, 1);
+    assert.equal(res.c[0].v, 100);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('ItemText: reconhece item unico copiado do jogo (Rarity: Unique + nome + tipo base)', () => {
+  const uniques = ['Mageblood', 'Headhunter', 'Grand Spectrum', "Atziri's Disfavour"];
+  const copied = [
+    'Item Class: Belts', 'Rarity: Unique', '<<set:MS>><<set:M>><<set:S>>Mageblood', 'Utility Belt',
+    '--------', 'Requirements: Level 55', '--------', 'Has (1-2) Charm Slots',
+  ].join('\r\n');
+  const res = ItemText.resolveItemName(copied, uniques);
+  assert.equal(res.name, 'Mageblood');
+  assert.equal(res.matchedBy, 'clipboard');
+  assert.equal(ItemText.resolveItemName('Grand Spectrum', uniques).name, 'Grand Spectrum');
+  // copia do trade: nome do unico na primeira linha + tipo base
+  assert.equal(ItemText.resolveItemName('Headhunter\nHeavy Belt\nPrice: 249 divine', uniques).name, 'Headhunter');
+});
+
+test('config: atalhos padrao nao conflitam com o Exiled Exchange 2', () => {
+  // Padroes do Exiled Exchange 2 (quick start): Ctrl+D, Ctrl+Alt+D, Alt+W, Shift+Space, F5, F9, F2
+  const ee2 = new Set(['control+d', 'control+alt+d', 'alt+w', 'shift+space', 'f5', 'f9', 'f2']);
+  for (const key of ['hotkey', 'toggleHotkey', 'printHotkey']) {
+    const accel = String(config.DEFAULTS[key]).toLowerCase();
+    assert.ok(!ee2.has(accel), `${key} (${config.DEFAULTS[key]}) conflita com o Exiled Exchange 2`);
+  }
+  // os tres atalhos do PriceLens tambem nao repetem entre si
+  const all = ['hotkey', 'toggleHotkey', 'printHotkey'].map((k) => config.DEFAULTS[k]);
+  assert.equal(new Set(all).size, 3);
+  // config.json de fabrica acompanha os padroes do codigo
+  const factory = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+  for (const key of ['hotkey', 'toggleHotkey', 'printHotkey']) assert.equal(factory[key], config.DEFAULTS[key]);
+  assert.equal(config.DEFAULTS.hotkey, 'Alt+C');
 });

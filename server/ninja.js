@@ -6,24 +6,78 @@
  * Endpoints usados (documentados em https://poe.ninja/docs/api):
  *   GET https://poe.ninja/poe2/api/economy/leagues
  *   GET https://poe.ninja/poe2/api/economy/exchange/current/overview?league={liga}&type={tipo}
+ *   GET https://poe.ninja/poe2/api/economy/stash/current/item/overview?league={liga}&type={tipo}
  *
- * O overview de PoE 2 vem do Currency Exchange da GGG (atualiza ~1x por hora):
+ * O overview de exchange vem do Currency Exchange da GGG (atualiza ~1x por hora):
  *   - core.primary = "divine" (todos os valores em Divine)
  *   - core.rates   = { exalted: 377.3, chaos: 25.09 }  -> 1 Divine = 377.3 Exalted
  *   - lines[]      = { id, primaryValue, volumePrimaryValue, sparkline: { totalChange, data[] } }
  *   - items[]      = metadados { id, name, category, ... }
+ *
+ * O overview de itens (stash/current/item) cobre os itens unicos do PoE 2:
+ *   - lines[] = { id, itemId, detailsId, name, baseType, variant, corrupted, category,
+ *                 primaryValue (em Divine), listingCount, levelRequired, icon,
+ *                 sparkLine: { totalChange, data[] } }
+ *   - O mesmo nome pode ter mais de uma linha (variante ou corrompido). O snapshot junta
+ *     todas as linhas do mesmo nome em um item unico com `lines[]`.
  */
 
 const history = require('./history');
 
 const BASE = 'https://poe.ninja/poe2/api/economy';
-const UA = 'PriceLens/1.0 (overlay local de precos para Path of Exile 2; usa a API publica de economia do poe.ninja)';
+const UA = 'PriceLens/1.1 (overlay local de precos para Path of Exile 2; usa a API publica de economia do poe.ninja)';
 
-const TYPES = [
-  'Currency', 'Fragments', 'Abyss', 'UncutGems', 'LineageSupportGems',
-  'Essences', 'SoulCores', 'Idols', 'Runes', 'Ritual', 'Expedition',
-  'Delirium', 'Breach', 'Verisium', 'Forgemarks',
+const EXCHANGE_TYPES = [
+  { type: 'Currency', label: 'Currency' },
+  { type: 'Fragments', label: 'Fragments' },
+  { type: 'Abyss', label: 'Abyssal Bones' },
+  { type: 'UncutGems', label: 'Uncut Gems' },
+  { type: 'LineageSupportGems', label: 'Lineage Gems' },
+  { type: 'Essences', label: 'Essences' },
+  { type: 'SoulCores', label: 'Soul Cores' },
+  { type: 'Idols', label: 'Idols' },
+  { type: 'Runes', label: 'Runes' },
+  { type: 'Ritual', label: 'Omens' },
+  { type: 'Expedition', label: 'Expedition' },
+  { type: 'Delirium', label: 'Liquid Emotions' },
+  { type: 'Breach', label: 'Catalysts' },
+  { type: 'Verisium', label: 'Verisium' },
+  { type: 'Forgemarks', label: 'Forgemarks & Bloodmarks' },
 ];
+
+const ITEM_TYPES = [
+  { type: 'UniqueWeapons', label: 'Unique Weapons', group: 'equipment' },
+  { type: 'UniqueArmours', label: 'Unique Armours', group: 'equipment' },
+  { type: 'UniqueAccessories', label: 'Unique Accessories', group: 'equipment' },
+  { type: 'UniqueFlasks', label: 'Unique Flasks', group: 'equipment' },
+  { type: 'UniqueCharms', label: 'Unique Charms', group: 'equipment' },
+  { type: 'UniqueJewels', label: 'Unique Jewels', group: 'equipment' },
+  { type: 'UniqueSanctumRelics', label: 'Unique Relics', group: 'equipment' },
+  { type: 'UniqueTablets', label: 'Unique Tablets', group: 'atlas' },
+  { type: 'PrecursorTablets', label: 'Precursor Tablets', group: 'atlas' },
+];
+
+// Lista usada no front-end para montar o menu lateral (General / Equipment / Atlas).
+const GROUPS = [
+  {
+    id: 'general',
+    label: 'General',
+    categories: EXCHANGE_TYPES.map((t) => ({ id: t.type, label: t.label, kind: 'exchange' })),
+  },
+  {
+    id: 'equipment',
+    label: 'Equipment',
+    categories: ITEM_TYPES.filter((t) => t.group === 'equipment').map((t) => ({ id: t.type, label: t.label, kind: 'unique' })),
+  },
+  {
+    id: 'atlas',
+    label: 'Atlas',
+    categories: ITEM_TYPES.filter((t) => t.group === 'atlas').map((t) => ({ id: t.type, label: t.label, kind: 'unique' })),
+  },
+];
+
+const TYPES = EXCHANGE_TYPES.map((t) => t.type); // compatibilidade
+const ITEM_TYPE_GROUP = new Map(ITEM_TYPES.map((t) => [t.type, t.group]));
 
 const SNAPSHOT_TTL_MS = 5 * 60 * 1000;
 const LEAGUES_TTL_MS = 10 * 60 * 1000;
@@ -81,26 +135,44 @@ async function getLeagues(force = false) {
   return leagues;
 }
 
+function sparkOf(sp) {
+  const src = sp || {};
+  const data = Array.isArray(src.data) ? src.data.filter((n) => typeof n === 'number' && isFinite(n)) : [];
+  return {
+    change7d: typeof src.totalChange === 'number' ? src.totalChange : null,
+    sparkline: data,
+  };
+}
+
+/**
+ * Monta o snapshot a partir das respostas das duas familias de endpoint:
+ *   - exchange (`kind: 'exchange'`): moedas, runas, fragmentos etc. (15 categorias)
+ *   - stash (`kind: 'stash'`): itens unicos (9 categorias), uma ou mais linhas por nome
+ */
 function buildSnapshot(league, responses) {
   const itemsByName = new Map();
   const currencyValues = { divine: 1 };
-  let rates = { exalted: null, chaos: null };
+  const rates = { exalted: null, chaos: null };
   let ratesSet = false;
   const failedTypes = [];
   let okTypes = 0;
 
-  for (const { type, json, error } of responses) {
+  function applyRates(core) {
+    if (ratesSet || !core || !core.rates) return;
+    if (typeof core.rates.exalted === 'number') rates.exalted = core.rates.exalted;
+    if (typeof core.rates.chaos === 'number') rates.chaos = core.rates.chaos;
+    ratesSet = true;
+  }
+
+  // 1) Exchange: um item por linha, nome unico
+  for (const { type, kind, json, error } of responses) {
+    if (kind !== 'exchange') continue;
     if (error || !json) {
       failedTypes.push({ type, error: error || 'sem dados' });
       continue;
     }
     okTypes++;
-    const core = json.core || {};
-    if (!ratesSet && core.rates) {
-      if (typeof core.rates.exalted === 'number') rates.exalted = core.rates.exalted;
-      if (typeof core.rates.chaos === 'number') rates.chaos = core.rates.chaos;
-      ratesSet = true;
-    }
+    applyRates(json.core || {});
 
     const meta = new Map();
     for (const it of json.items || []) {
@@ -117,18 +189,119 @@ function buildSnapshot(league, responses) {
 
       const key = normalizeKey(name);
       if (itemsByName.has(key)) continue; // nome repetido em outra categoria: mantem o primeiro
-      const sp = line.sparkline || {};
+      const sp = sparkOf(line.sparkline);
       itemsByName.set(key, {
+        key,
         name,
         id: line.id,
+        kind: 'exchange',
+        source: 'exchange',
+        group: 'general',
+        type,
         category: type,
         price: line.primaryValue, // em Divine
         volume: typeof line.volumePrimaryValue === 'number' ? line.volumePrimaryValue : 0,
-        change7d: typeof sp.totalChange === 'number' ? sp.totalChange : null,
-        sparkline: Array.isArray(sp.data) ? sp.data.filter((n) => typeof n === 'number' && isFinite(n)) : [],
+        change7d: sp.change7d,
+        sparkline: sp.sparkline,
         maxVolumeCurrency: line.maxVolumeCurrency || null,
       });
     }
+  }
+
+  // 2) Stash (itens unicos): agrupa as linhas de mesmo nome (variante / corrompido)
+  const uniquesByName = new Map();
+  for (const { type, kind, json, error } of responses) {
+    if (kind !== 'stash') continue;
+    if (error || !json) {
+      failedTypes.push({ type, error: error || 'sem dados' });
+      continue;
+    }
+    okTypes++;
+    applyRates(json.core || {});
+
+    for (const line of json.lines || []) {
+      if (!line || typeof line.primaryValue !== 'number' || !isFinite(line.primaryValue)) continue;
+      const name = line.name;
+      if (!name) continue;
+      const key = normalizeKey(name);
+      if (itemsByName.has(key)) continue; // ja existe no exchange
+
+      let entry = uniquesByName.get(key);
+      if (!entry) {
+        entry = {
+          key,
+          name,
+          id: line.itemId || null,
+          kind: 'unique',
+          source: 'stash',
+          group: ITEM_TYPE_GROUP.get(type) || 'equipment',
+          type,
+          category: type,
+          baseType: line.baseType || '',
+          icon: line.icon || '',
+          levelRequired: typeof line.levelRequired === 'number' ? line.levelRequired : null,
+          lines: [],
+          linesByKey: new Set(),
+        };
+        uniquesByName.set(key, entry);
+      }
+      const sp = sparkOf(line.sparkLine || line.sparkline);
+      // Chave estavel da linha (variante / tipo base): detailsId e unico por linha no poe.ninja.
+      let lineKey = `${key}|${line.detailsId || line.itemId || line.id || entry.lines.length}`;
+      let n = 2;
+      while (entry.linesByKey.has(lineKey)) lineKey = `${key}|${line.detailsId || line.itemId || line.id || entry.lines.length}#${n++}`;
+      entry.linesByKey.add(lineKey);
+      entry.lines.push({
+        key: lineKey,
+        id: line.id != null ? line.id : null,
+        variant: line.variant || '',
+        corrupted: !!line.corrupted,
+        baseType: line.baseType || entry.baseType || '',
+        category: line.category || '',
+        price: line.primaryValue, // em Divine
+        listingCount: typeof line.listingCount === 'number' ? line.listingCount : 0,
+        change7d: sp.change7d,
+        sparkline: sp.sparkline,
+        levelRequired: typeof line.levelRequired === 'number' ? line.levelRequired : null,
+        itemId: line.itemId || '',
+        detailsId: line.detailsId || '',
+      });
+    }
+  }
+
+  for (const entry of uniquesByName.values()) {
+    delete entry.linesByKey;
+    entry.lines.sort((a, b) => a.price - b.price || (a.corrupted ? 1 : 0) - (b.corrupted ? 1 : 0));
+    const head = entry.lines[0];
+    entry.price = head.price;
+    entry.listingCount = head.listingCount;
+    entry.change7d = head.change7d;
+    entry.sparkline = head.sparkline;
+    entry.baseType = entry.baseType || head.baseType;
+
+    // Rotulo legivel da linha no seletor do card (ex.: "Runemastered Heavy Belt", "Rare", "Corrupted").
+    const bases = new Set(entry.lines.map((l) => l.baseType).filter(Boolean));
+    const multiBase = bases.size > 1;
+    for (const ln of entry.lines) {
+      const parts = [];
+      if (ln.variant) parts.push(ln.variant);
+      if (multiBase && ln.baseType) parts.push(ln.baseType);
+      if (ln.corrupted) parts.push('Corrupted');
+      ln.label = parts.join(' · ') || ln.baseType || ln.itemId || ln.detailsId || 'Variante';
+    }
+    // Se dois rotulos ficarem iguais (ex.: mesmo tipo base sem variante), diferencia pelo tipo base/pedaco do detailsId.
+    const count = new Map();
+    for (const ln of entry.lines) count.set(ln.label, (count.get(ln.label) || 0) + 1);
+    const used = new Map();
+    for (const ln of entry.lines) {
+      if (count.get(ln.label) > 1) {
+        const i = (used.get(ln.label) || 0) + 1;
+        used.set(ln.label, i);
+        const extra = ln.detailsId ? ' (' + ln.detailsId.replace(/-/g, ' ') + ')' : ' #' + i;
+        ln.label += i === 1 ? extra : ' #' + i;
+      }
+    }
+    itemsByName.set(entry.key, entry);
   }
 
   // currencyValues[code] = valor de 1 unidade da moeda em Divine (usado para converter anuncios do trade).
@@ -158,7 +331,7 @@ function buildSnapshot(league, responses) {
 }
 
 /**
- * Snapshot completo de precos do PoE 2 para a liga (todas as categorias do exchange).
+ * Snapshot completo de precos do PoE 2 para a liga (exchange + itens unicos).
  * Usa cache em memoria de 5 min (dados do ninja atualizam ~1x/hora).
  */
 async function getSnapshot(league, { force = false } = {}) {
@@ -168,12 +341,16 @@ async function getSnapshot(league, { force = false } = {}) {
     return { ...cached.data, cached: true };
   }
 
-  const responses = await mapPool(TYPES, 4, async (type) => {
-    const url = `${BASE}/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`;
+  const jobs = [
+    ...EXCHANGE_TYPES.map((t) => ({ type: t.type, kind: 'exchange', url: `${BASE}/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(t.type)}` })),
+    ...ITEM_TYPES.map((t) => ({ type: t.type, kind: 'stash', url: `${BASE}/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(t.type)}` })),
+  ];
+
+  const responses = await mapPool(jobs, 4, async (job) => {
     try {
-      return { type, json: await fetchJson(url) };
+      return { type: job.type, kind: job.kind, json: await fetchJson(job.url) };
     } catch (e) {
-      return { type, error: e.message };
+      return { type: job.type, kind: job.kind, error: e.message };
     }
   });
 
@@ -203,4 +380,8 @@ async function getSnapshot(league, { force = false } = {}) {
   return { ...snapshot, cached: false };
 }
 
-module.exports = { TYPES, getLeagues, getSnapshot, normalizeKey, _buildSnapshot: buildSnapshot };
+module.exports = {
+  TYPES, EXCHANGE_TYPES, ITEM_TYPES, GROUPS,
+  getLeagues, getSnapshot, normalizeKey,
+  _buildSnapshot: buildSnapshot,
+};

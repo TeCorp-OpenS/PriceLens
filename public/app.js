@@ -24,7 +24,7 @@
     LineageSupportGems: 'Gema de linhagem', Essences: 'Essência', SoulCores: 'Núcleo de alma', Idols: 'Ídolo',
     Ritual: 'Ritual', Expedition: 'Expedição', Delirium: 'Delírio', Breach: 'Brecha', Verisium: 'Verisium', Forgemarks: 'Forgemark'
   };
-  var STORAGE = { league: 'rp.league', currency: 'rp.currency', filter: 'rp.filter', sort: 'rp.sort' };
+  var STORAGE = { league: 'rp.league', currency: 'rp.currency', filter: 'rp.filter', sort: 'rp.sort', cat: 'pl.cat' };
 
   var state = {
     ready: false,
@@ -32,9 +32,12 @@
     prices: null,
     dataset: null,
     byKey: new Map(), allNames: [], nameIndex: [], combosById: new Map(),
+    groups: [],
     currency: 'divine',
     view: 'table',
+    browse: 'runeshape',
     current: null,
+    selectedLine: '',
     trade: null, tradeSeq: 0,
     history: { status: 'idle', points: [] },
     print: { status: 'idle', rewards: [], unmatched: [], rawLines: [] },
@@ -47,7 +50,7 @@
     filter: 'all',
     sort: { key: 'price', dir: 'desc' },
     suggest: [], suggestIdx: 0,
-    config: { hotkey: 'Control+D', toggleHotkey: 'Control+Shift+D', printHotkey: 'Control+Alt+S', pollMinutes: 10, currency: 'divine', autoCheckUpdates: true },
+    config: { hotkey: 'Alt+C', toggleHotkey: 'Control+Shift+D', printHotkey: 'Control+Alt+S', pollMinutes: 10, currency: 'divine', autoCheckUpdates: true },
     pendingLookup: null
   };
 
@@ -125,6 +128,59 @@
     return parts.join(' · ');
   }
 
+  function isUnique(n) { return !!(n && n.kind === 'unique'); }
+  function groupCategories() {
+    return [{ id: 'runeshape', label: 'Runeshape', categories: [{ id: 'runeshape', label: 'Combinações', kind: 'dataset' }] }].concat(state.groups || []);
+  }
+  function categoryLabel(id) {
+    var groups = groupCategories();
+    for (var i = 0; i < groups.length; i++) {
+      for (var j = 0; j < groups[i].categories.length; j++) {
+        if (groups[i].categories[j].id === id) return groups[i].categories[j].label;
+      }
+    }
+    return CATEGORY_LABEL[id] || id || '';
+  }
+  function categoryExists(id) {
+    if (id === 'runeshape') return true;
+    var groups = state.groups || [];
+    for (var i = 0; i < groups.length; i++) {
+      for (var j = 0; j < groups[i].categories.length; j++) if (groups[i].categories[j].id === id) return true;
+    }
+    return false;
+  }
+  /** Linha (variante / corrompido) selecionada de um item unico; null para itens do exchange. */
+  function currentLineFor(item) {
+    var n = item && item.ninja;
+    if (!isUnique(n)) return null;
+    var lines = n.lines || [];
+    for (var i = 0; i < lines.length; i++) if (lines[i].key === state.selectedLine) return lines[i];
+    return lines[0] || null;
+  }
+  /** Preco/volume/7d/sparkline/chave do historico da linha atual (vale para exchange e unicos). */
+  function summaryOf(n, line) {
+    if (!n) return null;
+    if (isUnique(n)) {
+      var ln = line || (n.lines && n.lines[0]);
+      if (!ln) return null;
+      return { price: ln.price, volume: null, change7d: ln.change7d, sparkline: ln.sparkline || [], listingCount: ln.listingCount, histKey: ln.key, line: ln };
+    }
+    return { price: n.price, volume: n.volume, change7d: n.change7d, sparkline: n.sparkline || [], listingCount: null, histKey: n.name, line: null };
+  }
+  /** Baixa liquidez: exchange = volume < 1 div; unico = menos de 5 anuncios no poe.ninja. */
+  function lowLiquidity(n, line) {
+    if (isUnique(n)) {
+      var ln = line || (n.lines && n.lines[0]);
+      return !!(ln && typeof ln.listingCount === 'number' && ln.listingCount < 5);
+    }
+    return !!(n && n.volume < 1);
+  }
+  function lowLiquidityTitle(n) {
+    return isUnique(n)
+      ? 'Poucos anúncios no poe.ninja (< 5) — o preço pode não ser confiável'
+      : 'Baixa liquidez: volume negociado < 1 div no poe.ninja — o preço pode não ser confiável';
+  }
+
   function showToast(msg, kind) {
     var el = $('#toast');
     el.textContent = msg;
@@ -166,6 +222,8 @@
     if (savedSort) { try { var s = JSON.parse(savedSort); if (s && s.key) state.sort = { key: s.key, dir: s.dir === 'asc' ? 'asc' : 'desc' }; } catch (e) { /* ignora */ } }
     var savedFilter = loadPref(STORAGE.filter, '');
     if (['all', 'reward', 'input', 'unpriced'].indexOf(savedFilter) >= 0) state.filter = savedFilter;
+    var savedCat = loadPref(STORAGE.cat, '');
+    if (savedCat) state.browse = savedCat;
 
     bindUi();
     updateCurrencyButtons();
@@ -343,6 +401,7 @@
       if (ex) ex.ds = dit;
       else byKey.set(k, { key: k, name: dit.name, ninja: null, ds: dit });
     });
+    if (state.prices && Array.isArray(state.prices.groups)) state.groups = state.prices.groups;
     state.byKey = byKey;
     state.allNames = Array.from(byKey.values()).map(function (x) { return x.name; });
     state.nameIndex = RewardText.buildIndex(state.allNames);
@@ -384,6 +443,7 @@
     var info = getInfo(name);
     if (!info) { showToast('Item não encontrado: ' + name, 'error'); return; }
     state.current = info;
+    state.selectedLine = opts.line || '';
     state.history = { status: 'loading', points: [] };
     hideSuggest();
     var search = $('#search');
@@ -393,13 +453,23 @@
     fetchTrade(info, { force: !!opts.forceTrade });
   }
 
+  function selectLine(key) {
+    if (!state.current || !isUnique(state.current.ninja) || key === state.selectedLine) return;
+    state.selectedLine = key;
+    state.history = { status: 'loading', points: [] };
+    renderItem();
+    fetchHistory(state.current);
+    fetchTrade(state.current, { force: false });
+  }
+
   async function fetchHistory(info) {
     if (!state.league || !info.ninja) {
       if (state.current === info) state.history = { status: 'ok', points: [] };
       renderChartSection();
       return;
     }
-    var histName = info.ninja.name;
+    var sum = summaryOf(info.ninja, currentLineFor(info));
+    var histName = sum ? sum.histKey : info.ninja.name;
     try {
       var data = await api('/api/history?league=' + encodeURIComponent(state.league) + '&name=' + encodeURIComponent(histName));
       if (state.current !== info) return;
@@ -421,8 +491,10 @@
     }
     state.trade = { status: 'loading' };
     renderTradeBox();
+    var line = currentLineFor(info);
+    var lineQuery = (isUnique(info.ninja) && line) ? '&line=' + encodeURIComponent(line.key) : '';
     try {
-      var data = await api('/api/trade?league=' + encodeURIComponent(state.league) + '&name=' + encodeURIComponent(info.name) + '&refresh=' + (opts.force ? '1' : '0'));
+      var data = await api('/api/trade?league=' + encodeURIComponent(state.league) + '&name=' + encodeURIComponent(info.name) + '&refresh=' + (opts.force ? '1' : '0') + lineQuery);
       if (seq !== state.tradeSeq || state.current !== info) return;
       state.trade = { status: 'ok', data: data };
     } catch (e) {
@@ -453,6 +525,21 @@
     return '<span class="badge muted">insumo</span>';
   }
 
+  function renderLineSelector(n, line, cur) {
+    var box = $('#itemLines');
+    if (!box) return;
+    var lines = isUnique(n) ? (n.lines || []) : [];
+    if (lines.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    var unit = CUR[cur].label;
+    box.hidden = false;
+    box.innerHTML = lines.map(function (l) {
+      var active = line && l.key === line.key;
+      return '<button type="button" class="line-chip' + (active ? ' active' : '') + '" data-line="' + esc(l.key) + '" title="' + esc(l.label) + '">' +
+        '<span class="lc-label">' + esc(l.label) + '</span>' +
+        '<span class="lc-price">' + fmtPrice(l.price, cur) + ' ' + esc(unit) + '</span></button>';
+    }).join('');
+  }
+
   function renderItem() {
     var empty = $('#itemEmpty');
     var card = $('#itemCard');
@@ -465,23 +552,40 @@
     var unit = CUR[cur].label;
     var n = item.ninja;
     var ds = item.ds;
+    var unique = isUnique(n);
+    var line = currentLineFor(item);
+    var sum = summaryOf(n, line);
 
     $('#itemName').textContent = item.name;
+    var sub = $('#itemSub');
+    if (sub) {
+      if (unique && n.baseType) { sub.hidden = false; sub.textContent = n.baseType; }
+      else { sub.hidden = true; sub.textContent = ''; }
+    }
 
     var badges = [];
     if (ds) badges.push(kindBadge(ds, false));
-    if (n && CATEGORY_LABEL[n.category]) badges.push('<span class="badge muted">' + esc(CATEGORY_LABEL[n.category]) + '</span>');
-    if (n && n.volume < 1) badges.push('<span class="badge warn" title="Volume negociado muito baixo no poe.ninja: o preço pode não ser executável">baixa liquidez</span>');
+    if (unique) badges.push('<span class="badge">Único</span>');
+    if (unique && categoryLabel(n.type)) badges.push('<span class="badge muted">' + esc(categoryLabel(n.type)) + '</span>');
+    else if (n && categoryLabel(n.type || n.category)) badges.push('<span class="badge muted">' + esc(categoryLabel(n.type || n.category)) + '</span>');
+    if (n && lowLiquidity(n, line)) badges.push('<span class="badge warn" title="' + esc(lowLiquidityTitle(n)) + '">baixa liquidez</span>');
     if (!n) badges.push('<span class="badge warn">sem preço no poe.ninja</span>');
     $('#itemBadges').innerHTML = badges.join('');
 
-    if (n) {
-      $('#itemPrice').textContent = fmtPrice(n.price, cur);
+    renderLineSelector(n, line, cur);
+
+    if (n && sum) {
+      $('#itemPrice').textContent = fmtPrice(sum.price, cur);
       $('#itemPriceUnit').textContent = unit;
-      $('#itemPriceAlt').textContent = altLine(n.price, cur);
+      $('#itemPriceAlt').textContent = altLine(sum.price, cur);
       var meta = [];
-      if (n.change7d != null) meta.push('<span class="' + changeClass(n.change7d) + '">' + fmtChange(n.change7d) + '</span> em 7 dias');
-      meta.push('Volume: ' + fmtPrice(n.volume, cur) + ' ' + unit + (n.volume < 1 ? ' <span class="warn-text" title="Volume baixo: preço pode não ser confiável">⚠ baixa liquidez</span>' : ''));
+      if (sum.change7d != null) meta.push('<span class="' + changeClass(sum.change7d) + '">' + fmtChange(sum.change7d) + '</span> em 7 dias');
+      if (unique) {
+        meta.push('Anúncios: ' + Number(sum.listingCount || 0).toLocaleString('pt-BR') + (lowLiquidity(n, line) ? ' <span class="warn-text" title="' + esc(lowLiquidityTitle(n)) + '">⚠ baixa liquidez</span>' : ''));
+        if (line && line.levelRequired) meta.push('Nível ' + line.levelRequired);
+      } else {
+        meta.push('Volume: ' + fmtPrice(n.volume, cur) + ' ' + unit + (lowLiquidity(n, line) ? ' <span class="warn-text" title="' + esc(lowLiquidityTitle(n)) + '">⚠ baixa liquidez</span>' : ''));
+      }
       if (state.prices && state.prices.fetchedAt) meta.push('<span class="dim">poe.ninja ' + esc(fmtDateTime(state.prices.fetchedAt)) + '</span>');
       $('#itemPriceMeta').innerHTML = meta.join('<span class="sep">·</span>');
     } else {
@@ -503,6 +607,8 @@
     if (!item || !item.ninja) return { series: [], title: 'Histórico', note: 'sem dados de mercado para este item' };
     var rate = rateFor(state.currency);
     if (rate == null) return { series: [], title: 'Histórico', note: 'sem cotação para a moeda selecionada' };
+    var sum = summaryOf(item.ninja, currentLineFor(item));
+    if (!sum) return { series: [], title: 'Histórico', note: 'sem dados de mercado para este item' };
 
     var pts = (state.history.points || []).filter(function (pt) { return pt && typeof pt.p === 'number' && pt.p > 0; });
     if (pts.length >= 2) {
@@ -512,12 +618,12 @@
         note: 'coletado por este app a cada atualização do poe.ninja'
       };
     }
-    var sp = item.ninja.sparkline || [];
+    var sp = sum.sparkline || [];
     if (sp.length >= 2) {
       var now = Date.now();
       var step = (7 * 24 * 3600 * 1000) / Math.max(1, sp.length - 1);
       var series = sp.map(function (d, i) {
-        return { t: now - (sp.length - 1 - i) * step, v: (item.ninja.price / (1 + d / 100)) * rate };
+        return { t: now - (sp.length - 1 - i) * step, v: (sum.price / (1 + d / 100)) * rate };
       }).filter(function (x) { return isFinite(x.v) && x.v > 0; });
       return {
         series: series,
@@ -839,8 +945,114 @@
     }).join('');
   }
 
+  function sortArrow(key) { return state.sort.key === key ? (state.sort.dir === 'asc' ? ' ▲' : ' ▼') : ''; }
+  function thHtml(key, label, cls) {
+    var c = [cls || '', state.sort.key === key ? 'sorted' : ''].filter(Boolean).join(' ');
+    return '<th data-sort="' + key + '"' + (c ? ' class="' + c + '"' : '') + '>' + label + sortArrow(key) + '</th>';
+  }
+
+  function renderBrowseNav() {
+    var nav = $('#browseNav');
+    if (!nav) return;
+    nav.innerHTML = groupCategories().map(function (g) {
+      return '<div class="nav-group"><div class="nav-group-title">' + esc(g.label) + '</div>' +
+        g.categories.map(function (c) {
+          return '<button type="button" class="nav-item' + (state.browse === c.id ? ' active' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.label) + '</button>';
+        }).join('') + '</div>';
+    }).join('');
+  }
+
   function renderTable() {
     if (!state.dataset) return;
+    if (state.browse !== 'runeshape' && !categoryExists(state.browse)) state.browse = 'runeshape';
+    renderBrowseNav();
+    if (state.browse === 'runeshape') {
+      $('#filterChips').hidden = false;
+      renderRuneshapeTable();
+    } else {
+      $('#filterChips').innerHTML = '';
+      $('#filterChips').hidden = true;
+      renderNinjaTable(state.browse);
+    }
+  }
+
+  function ninjaRows(cat) {
+    var q = normKey($('#search').value);
+    var rows = ((state.prices && state.prices.items) || []).filter(function (it) { return it.type === cat; });
+    if (q) rows = rows.filter(function (it) { return normKey(it.name).indexOf(q) !== -1; });
+    var key = state.sort.key;
+    var dir = state.sort.dir === 'asc' ? 1 : -1;
+    function val(it) {
+      if (key === 'name') return it.name.toLowerCase();
+      if (key === 'price') return it.price;
+      if (key === 'change') return it.change7d;
+      if (key === 'volume') return isUnique(it) ? it.listingCount : it.volume;
+      return null;
+    }
+    rows.sort(function (a, b) {
+      var av = val(a), bv = val(b);
+      if (av == null && bv == null) return a.name.localeCompare(b.name, 'en');
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === 'string') return av.localeCompare(bv, 'en') * dir;
+      if (av === bv) return a.name.localeCompare(b.name, 'en');
+      return (av - bv) * dir;
+    });
+    return rows;
+  }
+
+  function renderNinjaTable(cat) {
+    var cur = state.currency;
+    var unit = CUR[cur].label;
+    var wrap = $('#tableWrap');
+    var prevScroll = wrap.scrollTop;
+
+    var all = ((state.prices && state.prices.items) || []).filter(function (it) { return it.type === cat; });
+    var rows = ninjaRows(cat);
+    var anyUnique = all.some(isUnique);
+    $('#tableCount').textContent = rows.length + ' de ' + all.length + ' itens · ' + categoryLabel(cat);
+
+    $('#tableHead').innerHTML = '<tr>' +
+      thHtml('name', 'Item') +
+      thHtml('price', 'Preço (' + unit + ')', 'num') +
+      thHtml('change', '7d', 'num') +
+      thHtml('volume', anyUnique ? 'Anúncios' : 'Volume', 'num') +
+      '<th class="spark-col">7 dias</th></tr>';
+
+    var body = rows.map(function (n) {
+      var info = getInfo(n.name);
+      var ds = info ? info.ds : null;
+      var lowLiq = lowLiquidity(n) ? ' <span class="dot-warn" title="' + esc(lowLiquidityTitle(n)) + '">⚠</span>' : '';
+      var changeHtml = n.change7d != null
+        ? '<span class="' + changeClass(n.change7d) + '">' + fmtChange(n.change7d) + '</span>'
+        : '<span class="dim">—</span>';
+      var volHtml = isUnique(n)
+        ? Number(n.listingCount || 0).toLocaleString('pt-BR')
+        : fmtPrice(n.volume, cur) + ' <span class="unit-sm">' + unit + '</span>';
+      var priceHtml = '<span class="price-val">' + fmtPrice(n.price, cur) + '</span> <span class="unit-sm">' + unit + '</span>' + lowLiq;
+      var badges = '';
+      if (ds) badges += kindBadge(ds, true);
+      var tip = 'Ver card, gráfico e anúncios do trade oficial' + (isUnique(n) && n.baseType ? ' — ' + n.baseType : '');
+      return '<tr class="row" data-open="' + esc(n.name) + '" title="' + esc(tip) + '">' +
+        '<td><div class="cell-name"><span class="name">' + esc(n.name) + '</span>' + badges + '</div></td>' +
+        '<td class="num price-cell">' + priceHtml + '</td>' +
+        '<td class="num">' + changeHtml + '</td>' +
+        '<td class="num">' + volHtml + '</td>' +
+        '<td class="spark-col">' + sparkSvg(n.sparkline, n.change7d) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    if (!rows.length) {
+      var msg = state.prices
+        ? ('Nenhum item nesta categoria' + (normKey($('#search').value) ? ' para essa busca.' : '.'))
+        : 'Carregando preços do poe.ninja…';
+      body = '<tr><td colspan="5" class="empty-row">' + msg + '</td></tr>';
+    }
+    $('#tableBody').innerHTML = body;
+    wrap.scrollTop = prevScroll;
+  }
+
+  function renderRuneshapeTable() {
     var cur = state.currency;
     var unit = CUR[cur].label;
     var wrap = $('#tableWrap');
@@ -852,15 +1064,11 @@
     var rows = tableRows();
     $('#tableCount').textContent = rows.length + ' de ' + counts.all + ' itens do dataset';
 
-    function arrow(key) { return state.sort.key === key ? (state.sort.dir === 'asc' ? ' ▲' : ' ▼') : ''; }
-    function th(key, label, cls) {
-      return '<th data-sort="' + key + '"' + (cls ? ' class="' + cls + (state.sort.key === key ? ' sorted' : '') + '"' : (state.sort.key === key ? ' class="sorted"' : '')) + '>' + label + arrow(key) + '</th>';
-    }
     $('#tableHead').innerHTML = '<tr>' +
-      th('name', 'Item') +
-      th('price', 'Preço (' + unit + ')', 'num') +
-      th('change', '7d', 'num') +
-      th('volume', 'Volume', 'num') +
+      thHtml('name', 'Item') +
+      thHtml('price', 'Preço (' + unit + ')', 'num') +
+      thHtml('change', '7d', 'num') +
+      thHtml('volume', 'Volume', 'num') +
       '<th class="spark-col">7 dias</th></tr>';
 
     var body = rows.map(function (r) {
@@ -969,8 +1177,9 @@
       : '<span class="print-qty unknown" title="' + esc(qtyTitle) + '">?×</span>';
 
     var badges = kindBadge(ds, true);
-    if (n && n.volume < 1) {
-      badges += (badges ? ' ' : '') + '<span class="badge warn" title="Volume negociado &lt; 1 div no poe.ninja — o preço pode não ser confiável">baixa liquidez</span>';
+    if (n && isUnique(n)) badges += (badges ? ' ' : '') + '<span class="badge muted">' + esc(n.baseType || 'único') + '</span>';
+    if (n && lowLiquidity(n)) {
+      badges += (badges ? ' ' : '') + '<span class="badge warn" title="' + esc(lowLiquidityTitle(n)) + '">baixa liquidez</span>';
     }
     if (!n) badges += (badges ? ' ' : '') + '<span class="badge muted">sem preço</span>';
 
@@ -1578,9 +1787,10 @@
       var price = n
         ? fmtPrice(n.price, state.currency) + ' <span class="unit-sm">' + CUR[state.currency].label + '</span>'
         : '<span class="dim">sem preço</span>';
+      var metaBadge = info.ds ? kindBadge(info.ds, true) : (isUnique(n) ? '<span class="badge muted">' + esc(n.baseType || 'único') + '</span>' : '');
       return '<div class="suggest-item' + (i === 0 ? ' active' : '') + '" data-suggest="' + i + '">' +
         '<span class="s-name">' + esc(info.name) + '</span>' +
-        '<span class="s-meta">' + (info.ds ? kindBadge(info.ds, true) : '') + price + '</span></div>';
+        '<span class="s-meta">' + metaBadge + price + '</span></div>';
     }).join('');
     box.hidden = false;
   }
@@ -1730,6 +1940,26 @@
     });
 
     $('#shell').addEventListener('click', function (ev) {
+      var catEl = ev.target.closest('[data-cat]');
+      if (catEl) {
+        var cat = catEl.getAttribute('data-cat');
+        if (cat && cat !== state.browse) {
+          state.browse = cat;
+          savePref(STORAGE.cat, cat);
+          var wrap = $('#tableWrap');
+          if (wrap) wrap.scrollTop = 0;
+          renderTable();
+        }
+        return;
+      }
+
+      var lineEl = ev.target.closest('[data-line]');
+      if (lineEl && state.current) {
+        var lk = lineEl.getAttribute('data-line');
+        if (lk) selectLine(lk);
+        return;
+      }
+
       var openEl = ev.target.closest('[data-open]');
       if (openEl) { openItem(openEl.getAttribute('data-open')); return; }
 

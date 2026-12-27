@@ -7,6 +7,15 @@
  *   node scripts/smoke.js
  */
 
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+// Roda com dados/config temporarios para nao sujar o config.json nem o history.json do usuario.
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pricelens-smoke-'));
+process.env.PRICELENS_DATA_DIR = tmpDir;
+process.env.PRICELENS_CONFIG_FILE = path.join(tmpDir, 'config.json');
+
 const { startServer } = require('../server/index.js');
 
 function assert(cond, msg) {
@@ -31,6 +40,35 @@ async function getJson(url) {
     assert(typeof health.json.printHotkey === 'string' && health.json.printHotkey.length > 0, 'health.printHotkey');
     console.log('health ok:', JSON.stringify(health.json));
 
+    // /api/settings: GET, validacao (400) e gravacao (PUT)
+    const settings = await getJson(url + '/api/settings');
+    assert(settings.status === 200 && settings.json.settings && settings.json.editableKeys.length > 0, 'settings GET');
+    assert(settings.json.userConfigPath === process.env.PRICELENS_CONFIG_FILE, 'settings.userConfigPath temporario');
+    console.log('settings GET ok: hotkey =', settings.json.settings.hotkey, '| arquivo:', settings.json.userConfigPath);
+
+    async function putSettings(body) {
+      const r = await fetch(url + '/api/settings', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+      return { status: r.status, json: await r.json() };
+    }
+    const badHk = await putSettings({ hotkey: 'D' });
+    assert(badHk.status === 400 && badHk.json.code === 'BAD_REQUEST', 'settings: atalho invalido deve dar 400');
+    const dupHk = await putSettings({ hotkey: 'Control+D', toggleHotkey: 'Control+D' });
+    assert(dupHk.status === 400 && dupHk.json.code === 'BAD_REQUEST', 'settings: atalhos repetidos devem dar 400');
+    const badCur = await putSettings({ currency: 'gold' });
+    assert(badCur.status === 400, 'settings: moeda invalida deve dar 400');
+    const badMax = await putSettings({ tradeMaxListings: 99 });
+    assert(badMax.status === 400, 'settings: anuncios fora de 1-10 deve dar 400');
+    const good = await putSettings({ tradeMaxListings: 5, tradeStatus: 'any', currency: 'chaos' });
+    assert(good.status === 200 && good.json.ok, 'settings: PUT valido');
+    assert(good.json.settings.tradeMaxListings === 5 && good.json.settings.tradeStatus === 'any' && good.json.settings.currency === 'chaos', 'settings: valores devolvidos');
+    const saved = JSON.parse(fs.readFileSync(process.env.PRICELENS_CONFIG_FILE, 'utf8'));
+    assert(saved.tradeMaxListings === 5 && saved.tradeStatus === 'any' && saved.currency === 'chaos', 'settings: gravou no config do usuario');
+    const back = await putSettings({ tradeMaxListings: 8, tradeStatus: 'online', currency: 'divine' });
+    assert(back.status === 200 && back.json.settings.tradeStatus === 'online' && back.json.settings.tradeMaxListings === 8, 'settings: restaura padrao');
+    console.log('settings PUT ok (validacao + gravacao + restauracao)');
+
     const leagues = await getJson(url + '/api/leagues');
     assert(leagues.status === 200 && leagues.json.leagues.length > 0, 'leagues');
     const league = leagues.json.defaultLeague;
@@ -50,6 +88,14 @@ async function getJson(url) {
       assert(names.has(n), 'item do print ausente no ninja: ' + n);
     }
     console.log('prices ok:', prices.json.items.length, 'itens | 1 div =', prices.json.rates.exalted, 'ex =', prices.json.rates.chaos, 'chaos | falhas:', JSON.stringify(prices.json.failedTypes));
+
+    // busca global: grupos do menu lateral + itens unicos (linhas/variantes)
+    assert(Array.isArray(prices.json.groups) && prices.json.groups.map((g) => g.id).join(',') === 'general,equipment,atlas', 'prices.groups');
+    const uniques = prices.json.items.filter((i) => i.kind === 'unique');
+    assert(uniques.length > 300, 'prices: esperava >300 itens unicos, veio ' + uniques.length);
+    assert(uniques.every((u) => Array.isArray(u.lines) && u.lines.length >= 1 && typeof u.price === 'number' && u.lines.every((l) => l.key && l.baseType)), 'prices: unicos com linhas, chave e preco');
+    const multi = uniques.filter((u) => u.lines.length > 1);
+    console.log('unicos ok:', uniques.length, 'itens |', multi.length, 'com mais de uma linha (variante) | grupos:', prices.json.groups.map((g) => g.id + ':' + g.categories.length).join(' '));
 
     // cruza dataset x ninja
     const byName = new Map(prices.json.items.map((i) => [i.name.toLowerCase(), i]));
@@ -90,6 +136,7 @@ async function getJson(url) {
     console.log('\nSMOKE TEST: TUDO OK');
   } finally {
     await new Promise((resolve) => server.close(resolve));
+    try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch { /* ignora */ }
   }
 })().catch((e) => {
   console.error(e.message || e);

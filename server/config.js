@@ -21,7 +21,7 @@ const DEFAULTS = {
   port: 3217,
   host: '127.0.0.1',
   // Atalhos globais (formato Electron: https://www.electronjs.org/docs/latest/api/accelerator)
-  hotkey: 'Control+D',            // le o clipboard e consulta o item copiado
+  hotkey: 'Alt+C',                // le o clipboard e consulta o item copiado (nao conflita com o Exiled Exchange 2: Ctrl+D / Ctrl+Alt+D)
   toggleHotkey: 'Control+Shift+D', // mostra/esconde o overlay
   printHotkey: 'Control+Alt+S',   // tira 1 print da tela, le as recompensas visiveis (OCR local) e mostra os precos
   defaultLeague: '',              // vazio = liga ativa (primeira do poe.ninja)

@@ -208,6 +208,7 @@ function createApp() {
         stale: !!snap.stale,
         failedTypes: snap.failedTypes || [],
         items: snap.items,
+        groups: ninja.GROUPS,
         history: history.getSummary(league),
       });
     } catch (e) { next(e); }
@@ -229,7 +230,7 @@ function createApp() {
       const name = String(req.query.name || '').trim();
       if (!league || !name) return res.status(400).json({ error: 'league e name obrigatorios', code: 'BAD_REQUEST' });
       const snap = await ninja.getSnapshot(league);
-      const data = await trade.getTradePrice(league, name, snap, { force: req.query.refresh === '1' });
+      const data = await trade.getTradePrice(league, name, snap, { force: req.query.refresh === '1', lineKey: String(req.query.line || '') });
       res.json(data);
     } catch (e) { next(e); }
   });

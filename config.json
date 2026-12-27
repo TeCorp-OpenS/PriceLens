@@ -1,7 +1,7 @@
 {
   "port": 3217,
   "host": "127.0.0.1",
-  "hotkey": "Control+Alt+D",
+  "hotkey": "Alt+C",
   "toggleHotkey": "Control+Shift+D",
   "printHotkey": "Control+Alt+S",
   "defaultLeague": "",

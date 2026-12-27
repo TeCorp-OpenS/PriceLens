@@ -6,7 +6,7 @@
  * - Sobe o servidor local (Express) em 127.0.0.1:<porta>
  * - Abre uma janela transparente, sem borda, sempre no topo e fora da barra de tarefas
  * - Icone na bandeja (tray): abrir/esconder, Do print, Ajustes e Sair (fechar a janela so esconde)
- * - Atalho global (padrao Ctrl+D): le o clipboard (item copiado com Ctrl+C no jogo) e mostra o preco
+ * - Atalho global (padrao Alt+C): le o clipboard (item copiado com Ctrl+C no jogo) e mostra o preco
  * - Atalho global (padrao Ctrl+Shift+D): mostra/esconde o overlay na tabela de precos
  * - Atalho global (padrao Ctrl+Alt+S) / botao "Print": tira UM print do monitor, le as
  *   recompensas visiveis com OCR local e mostra os precos (1 acionamento manual = 1 leitura;

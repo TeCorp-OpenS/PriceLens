@@ -102,6 +102,15 @@ function recordSnapshot(league, snapshot) {
   l.items = l.items || {};
   for (const it of snapshot.items) {
     if (!it || !it.name) continue;
+    if (it.kind === 'unique' && Array.isArray(it.lines)) {
+      // Item unico: cada linha (variante / corrompido) tem o proprio historico, pela line.key.
+      for (const ln of it.lines) {
+        if (!ln || !ln.key) continue;
+        const arr = l.items[ln.key] || (l.items[ln.key] = []);
+        appendPoint(arr, now, ln.price, 0);
+      }
+      continue;
+    }
     const arr = l.items[it.name] || (l.items[it.name] = []);
     appendPoint(arr, now, it.price, it.volume);
   }

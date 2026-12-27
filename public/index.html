@@ -46,7 +46,7 @@
     <nav class="tabs" aria-label="Views">
       <button type="button" id="tabItem" data-tab="item">Preço do item</button>
       <button type="button" id="tabPrint" data-tab="print">Do print</button>
-      <button type="button" id="tabTable" data-tab="table" class="active">Tabela de preços</button>
+      <button type="button" id="tabTable" data-tab="table" class="active">Itens</button>
       <button type="button" id="tabSettings" data-tab="settings" class="tab-settings" title="Configurações do PriceLens">⚙ Ajustes</button>
     </nav>
 
@@ -55,7 +55,7 @@
       <section id="viewItem" class="view" hidden>
         <div id="itemEmpty" class="empty">
           <div class="empty-mark" aria-hidden="true">✦</div>
-          <p id="emptyHint"><strong>Copie um item no jogo</strong> (Ctrl+C) e aperte <kbd id="hintHotkey">Ctrl+D</kbd></p>
+          <p id="emptyHint"><strong>Copie um item no jogo</strong> (Ctrl+C) e aperte <kbd id="hintHotkey">Alt+C</kbd></p>
           <p class="muted">ou busque pelo nome ali em cima. O card mostra o preço no poe.ninja, os anúncios do trade oficial, o gráfico de histórico e as receitas Runeshape do item.</p>
         </div>
 
@@ -63,9 +63,11 @@
           <div class="item-head">
             <div class="item-title">
               <h1 id="itemName"></h1>
+              <div id="itemSub" class="item-sub" hidden></div>
               <div id="itemBadges" class="badges"></div>
             </div>
           </div>
+          <div id="itemLines" class="item-lines" hidden></div>
 
           <div class="price-hero">
             <div class="price-main"><span id="itemPrice"></span> <span class="unit" id="itemPriceUnit"></span></div>
@@ -97,17 +99,22 @@
         <div id="settingsBox"></div>
       </section>
 
-      <!-- ============ VIEW: TABELA ============ -->
+      <!-- ============ VIEW: ITENS (menu lateral + tabela) ============ -->
       <section id="viewTable" class="view">
-        <div class="table-toolbar">
-          <div id="filterChips" class="chips-filters"></div>
-          <span id="tableCount" class="muted small"></span>
-        </div>
-        <div class="table-wrap" id="tableWrap">
-          <table class="data-table" id="priceTable">
-            <thead id="tableHead"></thead>
-            <tbody id="tableBody"></tbody>
-          </table>
+        <div class="browse">
+          <aside id="browseNav" class="browse-nav" aria-label="Categorias do poe.ninja"></aside>
+          <div class="browse-main">
+            <div class="table-toolbar">
+              <div id="filterChips" class="chips-filters"></div>
+              <span id="tableCount" class="muted small"></span>
+            </div>
+            <div class="table-wrap" id="tableWrap">
+              <table class="data-table" id="priceTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
     </main>

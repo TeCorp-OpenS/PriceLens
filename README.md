@@ -1,14 +1,14 @@
 # PriceLens — preços do Path of Exile 2 no overlay
 
-**Overlay no jogo** para consultar preços de itens do Path of Exile 2 — hoje focado nas runas e recompensas do **Runeshape** — e futuramente em todos os itens do poe.ninja. Copie um item no jogo (`Ctrl+C`), aperte o atalho global e veja na hora: preço no **poe.ninja**, anúncios do **trade oficial da GGG**, gráfico de histórico e as receitas Runeshape que produzem/usam aquele item. Tem também a **tabela completa** com todos os itens do dataset (324 combinações) e o botão **Print**: um print do monitor onde aparecem as recompensas é lido com **OCR local** e vira uma lista de preços.
+**Overlay no jogo** para consultar preços de itens do Path of Exile 2. A aba **Itens** tem um menu lateral com as categorias do **poe.ninja** — **General** (exchange: moedas, runas, fragmentos, etc.), **Equipment** (itens únicos: armas, armaduras, acessórios, frascos, charms, joias, relíquias) e **Atlas** (tablets) — mais o **Runeshape** (dataset com as 324 combinações). Copie um item no jogo (`Ctrl+C`), aperte o atalho global e veja na hora: preço no **poe.ninja**, anúncios do **trade oficial da GGG**, gráfico de histórico e as receitas Runeshape que produzem/usam aquele item. Tem também o botão **Print**: um print do monitor onde aparecem as recompensas é lido com **OCR local** e vira uma lista de preços.
 
 > Só **tabela de preços** e contexto de receita — o app não calcula lucro nem faz ranking de "melhor combinação". No "Do print" cada recompensa aparece com o preço unitário na moeda escolhida e, quando a quantidade é **2× ou mais**, também o **total daquela linha** (quantidade × preço unitário). Não há soma entre linhas.
 
-> **Antes chamado RunePricer.** O código, o executável e a pasta de dados agora usam o nome **PriceLens** (`pricelens`, `%APPDATA%\PriceLens`). Esta versão é só o rebrand + empacotamento: a busca global de itens do poe.ninja fica para as próximas versões.
+> **Novidades da v1.1.0:** busca global do poe.ninja (todos os itens do exchange + itens únicos, com menu lateral General / Equipment / Atlas) e atalho padrão do item copiado trocado para **`Alt+C`** (não conflita com o Exiled Exchange 2). O app era antes chamado RunePricer; o código, o executável e a pasta de dados usam **PriceLens** (`pricelens`, `%APPDATA%\PriceLens`).
 
 ## Baixar e rodar (Windows, sem terminal)
 
-1. Abra **[Releases](https://github.com/TeCorp-OpenS/PriceLens/releases)** e baixe `PriceLens-1.0.0-win-x64.zip`.
+1. Abra **[Releases](https://github.com/TeCorp-OpenS/PriceLens/releases)** e baixe `PriceLens-1.1.0-win-x64.zip`.
 2. Extraia o ZIP em qualquer pasta (ex.: `C:\Jogos\PriceLens`) e dê dois cliques em **`PriceLens.exe`**. Não tem instalador: é só extrair e rodar.
 3. O overlay abre no canto direito da tela já mostrando a tabela de preços; um ícone de lupa (**lente**) aparece na **bandeja** (ao lado do relógio).
 
@@ -56,12 +56,12 @@ Os ajustes são gravados em `%APPDATA%\PriceLens\config.json` (no app empacotado
 
 | Atalho | Ação |
 | --- | --- |
-| `Ctrl+D` | Lê o item copiado no clipboard e abre o **card de preço** daquele item |
+| `Alt+C` | Lê o item copiado no clipboard e abre o **card de preço** daquele item |
 | `Ctrl+Alt+S` | **Print**: tira 1 print do monitor, lê as recompensas visíveis com OCR local e abre a aba **Do print** |
 | `Ctrl+Shift+D` | Mostra/esconde o overlay (ao mostrar, abre a tabela) |
 | `Esc` | Esconde o overlay (ou cancela a gravação de um atalho em Ajustes) |
 
-Os atalhos podem ser trocados em **⚙ Ajustes** (veja acima) — sem reiniciar. Passo a passo no jogo: passe o mouse sobre a runa/recompensa e aperte `Ctrl+C` (o jogo copia o texto do item em inglês), depois `Ctrl+D`. O overlay aparece **sem roubar o foco** do jogo. Arraste pela barra do topo (**PriceLens**) para mover; a posição fica salva em `window.json`.
+Os padrões do PriceLens **não conflitam com o Exiled Exchange 2** (`Ctrl+D`, `Ctrl+Alt+D`, `Alt+W`, `Shift+Space`, `F5`, `F9`, `F2`). Os atalhos podem ser trocados em **⚙ Ajustes** (veja acima) — sem reiniciar. Passo a passo no jogo: passe o mouse sobre o item (runa, recompensa, moeda ou item único) e aperte `Ctrl+C` (o jogo copia o texto do item em inglês), depois `Alt+C`. O overlay aparece **sem roubar o foco** do jogo. Arraste pela barra do topo (**PriceLens**) para mover; a posição fica salva em `window.json`.
 
 ### Print: preços das recompensas que estão na tela
 
@@ -85,16 +85,17 @@ Detalhes importantes:
 
 - **Liga**: seletor no topo; a liga ativa é a primeira devolvida pelo poe.ninja (ou a liga preferida definida em **Ajustes** / `defaultLeague` no `config.json`).
 - **Moeda**: alterne entre **Divine / Exalted / Chaos** — os preços, volumes e gráficos são convertidos na hora pela cotação atual do poe.ninja.
-- **Busca**: autocomplete com todos os itens do poe.ninja + itens do dataset; `Enter` abre o card, `↑`/`↓` navegam.
-- **Aba "Preço do item"**: preço grande + equivalências, variação de 7 dias, volume (com selo **baixa liquidez** quando o volume é < 1 div), gráfico, bloco do **trade oficial** (menor anúncio, mediana dos mais baratos, os anúncios mais baratos, link "Abrir no trade") e as **receitas Runeshape** (combinações que geram o item e, para insumos, em quais receitas ele é usado). Os chips das runas/recompensas são clicáveis para navegar entre itens.
+- **Busca**: autocomplete com todos os itens do poe.ninja (exchange + únicos) + itens do dataset; `Enter` abre o card, `↑`/`↓` navegam.
+- **Aba "Preço do item"**: preço grande + equivalências, variação de 7 dias, volume (itens do exchange) ou número de anúncios (únicos), selo **baixa liquidez** (volume < 1 div ou, em únicos, menos de 5 anúncios), gráfico, bloco do **trade oficial** (menor anúncio, mediana dos mais baratos, os anúncios mais baratos, link "Abrir no trade") e as **receitas Runeshape** (combinações que geram o item e, para insumos, em quais receitas ele é usado). Os chips das runas/recompensas são clicáveis para navegar entre itens.
+- **Itens únicos**: o card mostra o tipo base e, quando o nome tem mais de uma linha no poe.ninja (variante `Normal`/`Rare`/`Magic` ou tipo base diferente, ex.: `Grand Spectrum` Emerald/Sapphire/Ruby), um **seletor de variantes** com o preço de cada uma. O preço da busca e da tabela é o da variante mais barata. O trade oficial consulta por nome + tipo base e filtra corrompido quando a linha é corrompida.
 - **Aba "Do print"**: resultado do último print lido por OCR (botão **Print** ou `Ctrl+Alt+S`) — veja a seção [Print](#print-preços-das-recompensas-que-estão-na-tela). A aba lembra o último resultado; "Ler de novo" faz uma nova captura. Trocar a moeda no topo recalcula os preços da lista na hora.
-- **Aba "Tabela de preços"**: os itens do dataset (recompensas + runas de entrada), com filtros **Todos / Recompensas / Insumos / Sem preço**, ordenação por qualquer coluna (nome, preço, 7d, volume), mini-gráfico de 7 dias e clique na linha para abrir o card do item. Digitar na busca filtra a tabela.
+- **Aba "Itens"**: menu lateral com **Runeshape** (os 263 itens do dataset: recompensas + runas de entrada, com filtros **Todos / Recompensas / Insumos / Sem preço**) e as categorias do poe.ninja em três grupos: **General** (as 15 categorias do exchange), **Equipment** (7 categorias de únicos) e **Atlas** (Unique Tablets e Precursor Tablets). Em cada categoria a tabela ordena por nome, preço, 7d e volume (ou anúncios, nos únicos), tem mini-gráfico de 7 dias e clique na linha para abrir o card do item. Digitar na busca filtra a tabela.
 - **Aba "⚙ Ajustes"**: atalhos, liga/moeda preferidas, trade, iniciar com o Windows e atualizações.
 - **⟳**: força uma atualização dos preços do poe.ninja agora.
 
 > **O jogo está em inglês**: o PriceLens resolve os nomes pelo texto copiado em inglês (`Ancient Rune of Blades`, `Artificer's Orb`, `Rune of Vital Flame`…). A interface está em português (pt-BR), mas os nomes dos itens aparecem como no jogo.
 
-> O lookup por clipboard reconhece os itens da base de preços (runas, recompensas do Runeshape, moedas e itens do exchange do ninja). Equipamentos únicos/raros fora dessa base (ex.: uma peça de armadura copiada) mostram "Item não reconhecido".
+> O lookup por clipboard reconhece os itens da base de preços (runas, recompensas do Runeshape, moedas, itens do exchange do ninja e itens únicos do poe.ninja). Equipamentos raros fora dessa base (ex.: uma peça de armadura rara copiada) mostram "Item não reconhecido".
 
 ## Rodar do código-fonte (desenvolvimento)
 
@@ -113,10 +114,10 @@ npm start        # overlay Electron + servidor local
 ### Gerar o ZIP portátil (Release)
 
 ```powershell
-npm run dist     # electron-builder --win zip --x64 -> dist/PriceLens-1.0.0-win-x64.zip
+npm run dist     # electron-builder --win zip --x64 -> dist/PriceLens-1.1.0-win-x64.zip
 ```
 
-O ZIP tem o `PriceLens.exe` na raiz e os arquivos de runtime em `resources/app` (Electron + servidor + front-end + dataset + `scripts/win-ocr.ps1` + `config.json` de fábrica). Ao extrair com "Extrair tudo" o Windows cria a pasta `PriceLens-1.0.0-win-x64\` com tudo dentro. O empacotamento usa `asar: false` de propósito: o script `win-ocr.ps1` precisa ficar legível no disco para o PowerShell do Windows executar o OCR.
+O ZIP tem o `PriceLens.exe` na raiz e os arquivos de runtime em `resources/app` (Electron + servidor + front-end + dataset + `scripts/win-ocr.ps1` + `config.json` de fábrica). Ao extrair com "Extrair tudo" o Windows cria a pasta `PriceLens-1.1.0-win-x64\` com tudo dentro. O empacotamento usa `asar: false` de propósito: o script `win-ocr.ps1` precisa ficar legível no disco para o PowerShell do Windows executar o OCR.
 
 ## Configuração (`config.json`)
 
@@ -125,7 +126,7 @@ O `config.json` da raiz do repositório/ZIP é o **padrão de fábrica**. No app
 | Campo | Padrão | Descrição |
 | --- | --- | --- |
 | `port` / `host` | `3217` / `127.0.0.1` | Servidor local (só acessível da própria máquina) |
-| `hotkey` | `Control+D` | Atalho global para consultar o item copiado |
+| `hotkey` | `Alt+C` | Atalho global para consultar o item copiado (não conflita com o Exiled Exchange 2) |
 | `toggleHotkey` | `Control+Shift+D` | Atalho global para mostrar/esconder o overlay |
 | `printHotkey` | `Control+Alt+S` | Atalho global do botão **Print** (1 toque = 1 captura + 1 OCR) |
 | `defaultLeague` | `""` | Liga preferida; vazio = liga ativa (primeira da lista do ninja) |
@@ -153,7 +154,9 @@ O PriceLens foi feito para ficar dentro das regras de overlay da Grinding Gear G
 ## Fontes de preço
 
 - **poe.ninja — PoE 2 Currency Exchange overview** (`/poe2/api/economy/exchange/current/overview`): 15 categorias (Currency, Runes, Fragments, Essences, Soul Cores, Uncut Gems, Lineage Support Gems, Idols, Ritual, Expedition, Delirium, Breach, Abyss, Verisium, Forgemarks). Os valores vêm em **Divine** e a cotação `1 div = X ex = Y chaos` vem de `core.rates`. O exchange atualiza em média **1x por hora**; o servidor guarda o snapshot em memória por 5 minutos e o front-end consulta a cada `pollMinutes`.
+- **poe.ninja — PoE 2 itens únicos (stash)** (`/poe2/api/economy/stash/current/item/overview`): 9 categorias — Unique Weapons, Unique Armours, Unique Accessories, Unique Flasks, Unique Charms, Unique Jewels, Unique Relics (`UniqueSanctumRelics`), Unique Tablets e Precursor Tablets. Valores em **Divine** (`primaryValue`), com número de anúncios (`listingCount`), variação de 7 dias (`sparkLine.totalChange`, ignorando pontos `null`), tipo base, `variant`, `corrupted` e nível requerido. Linhas com o mesmo nome viram um item só com `lines[]` (seletor no card); o preço exibido na busca/tabela é o da linha mais barata. O poe.ninja estima esses preços a partir dos anúncios do trade oficial.
 - **Trade oficial (trade2)** (`/api/trade2/search/poe2/{liga}` + `/fetch`): consultado **sob demanda** só para o item aberto no card, filtrando `status` (`online` por padrão; `any`/"Qualquer status" em Ajustes) e ordenando por preço. Os anúncios vêm em moedas diferentes (exalted, chaos, divine, regal…); o PriceLens converte todos para Divine usando a tabela de moedas do poe.ninja antes de achar o menor preço e a mediana.
+- **Trade oficial para únicos**: a busca usa `name` (nome do único) + `type` (tipo base); quando a linha é corrompida, adiciona o filtro `corrupted=true`. Se o anúncio não existir no momento, o bloco mostra "Nenhum anúncio online agora" com o link "Abrir no trade".
 - **Limite da GGG**: sem login o limite é baixo (~5 requisições a cada 15s por IP). As chamadas passam por uma fila única com intervalo mínimo (`tradeMinIntervalMs`), o resultado fica em cache por 10 min e, em `429`, o app mostra o aviso, respeita o `Retry-After` e tenta de novo sozinho. Se consultar muitos itens, colete o `POESESSID` no navegador (F12 → Application → Cookies → `pathofexile.com`) e cole em `poesessid` no `config.json` do usuário.
 - **Sem preço**: itens que não existem no exchange do ninja (por exemplo, runas de entrada como `Volcanic Rune`, `Fire Rune`, ou gemas em níveis específicos) aparecem como **"sem preço no poe.ninja"**. As runas de entrada também não são listáveis no trade (a API responde `Unknown item base type`); o card mostra "Não listável no trade oficial". O app guarda essa resposta negativa por 1h.
 
@@ -161,7 +164,7 @@ O PriceLens foi feito para ficar dentro das regras de overlay da Grinding Gear G
 
 - O poe.ninja reflete o **Currency Exchange** (ordens executadas), não o menor anúncio do trade; a atualização é ~1x/h. Pequenas diferenças entre o preço do ninja e o trade oficial são normais.
 - Não há **bid/ask** separado: o valor é uma referência de mercado, não uma garantia de execução.
-- **Baixa liquidez**: itens com volume < 1 div negociado aparecem com o selo `baixa liquidez` / `⚠` — o preço pode estar distorcido e não ser executável na prática. Ex.: `Ancient Rune of Blades` e `Ancient Rune of Animosity` costumam ter volume bem baixo.
+- **Baixa liquidez**: itens do exchange com volume < 1 div negociado e itens únicos com menos de 5 anúncios (`listingCount`) aparecem com o selo `baixa liquidez` / `⚠` — o preço pode estar distorcido e não ser executável na prática. Ex.: `Ancient Rune of Blades` e `Ancient Rune of Animosity` costumam ter volume bem baixo.
 - O trade oficial ordena por preço "cru" misturando moedas; o app recalcula tudo em Divine antes de comparar. Anúncios em moedas sem cotação no ninja são ignorados (e contados no bloco do trade).
 - O bloco do trade mostra os anúncios mais baratos configurados em Ajustes (padrão 8; não é uma amostra estatística do mercado inteiro); a "mediana" é calculada sobre esses anúncios.
 
@@ -186,7 +189,7 @@ PriceLens/
   electron/main.js        processo principal do Electron (janela, bandeja, atalhos globais, IPC, captura do print + OCR, iniciar com o Windows, checagem de atualização, hook de captura)
   electron/preload.js     ponte segura (contextBridge) para o renderer
   server/index.js         API Express + arquivos estáticos; startServer() usado pelo Electron e pelo modo web
-  server/ninja.js         cliente poe.ninja (ligas, snapshot das 15 categorias, cache, rates)
+  server/ninja.js         cliente poe.ninja (ligas, snapshot das 15 categorias do exchange + 9 de itens únicos, cache, rates, grupos do menu lateral)
   server/trade.js         cliente do trade oficial (fila, rate-limit, cache, conversão para Divine)
   server/history.js       histórico local em JSON + compactação
   server/dataset.js       carrega o dataset e monta o índice item -> receitas
@@ -218,20 +221,20 @@ Em runtime (fora do git, no app empacotado dentro de `%APPDATA%\PriceLens`): `co
 | `PUT /api/settings` | valida e grava um subconjunto de `{ hotkey, toggleHotkey, printHotkey, defaultLeague, currency, tradeMaxListings, tradeStatus, autoCheckUpdates }` (erros vêm como `{ error, code: 'BAD_REQUEST', errors }`) |
 | `GET /api/leagues` | `{ leagues: [{id,name}], defaultLeague }` |
 | `GET /api/dataset` | dataset completo (324 combos) + índice `items` (nome, tipo, receitas que produz/consome) |
-| `GET /api/prices?league=&refresh=1` | snapshot do ninja: `rates`, `fetchedAt`, `stale`, `failedTypes`, `items[]` (preço em Divine, volume, `change7d`, `sparkline`) e resumo do histórico |
+| `GET /api/prices?league=&refresh=1` | snapshot do ninja: `rates`, `fetchedAt`, `stale`, `failedTypes`, `items[]` (exchange: preço em Divine, volume, `change7d`, `sparkline`; únicos: `kind:'unique'`, `baseType`, `lines[]` com variante/corrompido/preço/anúncios), `groups` (menu lateral General / Equipment / Atlas) e resumo do histórico |
 | `GET /api/history?league=&name=` | pontos do histórico local do item + histórico de cotações |
-| `GET /api/trade?league=&name=&refresh=1` | anúncios do trade oficial: `tradable`, `total`, `listings[]`, `lowest`, `median`, `tradeUrl`; erros vêm como `{error, code, retryAfter}` |
+| `GET /api/trade?league=&name=&line=&refresh=1` | anúncios do trade oficial: `tradable`, `total`, `listings[]`, `lowest`, `median`, `tradeUrl`; `line` (opcional) escolhe a variante de um item único; erros vêm como `{error, code, retryAfter}` |
 
 O print, a bandeja, os atalhos globais, "Iniciar com o Windows" e a checagem de atualização **não passam por rota HTTP**: o renderer usa `window.overlayAPI` (IPC do Electron). Para o print, o processo principal esconde o overlay, captura o monitor com `desktopCapturer`, roda o OCR local e devolve as linhas lidas; o PNG nunca é enviado ao servidor Express.
 
 ## Testes
 
 ```powershell
-npm test         # testes unitários offline (dataset, parser do clipboard, RewardText do OCR, histórico, etc.)
-npm run smoke    # sobe o servidor e exercita as rotas com rede real (gasta rate-limit do trade)
+npm test         # testes unitários offline (dataset, parser do clipboard, RewardText do OCR, snapshot de únicos, trade de únicos, histórico, etc.)
+npm run smoke    # sobe o servidor com config/dados temporários e exercita as rotas com rede real (inclui /api/settings e únicos; gasta rate-limit do trade)
 ```
 
-São 21 testes unitários; os de `RewardText` cobrem as linhas reais do `exemplo.png`, do `exemplo2.png` e do `exemplo3.png` (quantidades `IX`/`Ix`/`lX`/`lx`/`LX` = `1`, `1Ox`/`lOx` = `10`), erros de OCR (`Gx`, `Ox`, `B1ades`, apóstrofos curvos), linhas desconhecidas/ruído da tela, quantidade em linha separada e repetidas — usando as linhas reais lidas por OCR nesses prints (os PNGs de `data/samples/` são locais e não versionados). O OCR do Windows em si é exercitado no teste visual abaixo (`PRICELENS_CAPTURE_PRINT`).
+São 26 testes unitários; cobrem também o snapshot do poe.ninja com itens únicos (agrupamento de variantes, rótulos, preço da linha mais barata), a busca de únicos no trade (`name` + `type` + filtro de corrompido), o histórico por variante, o lookup de `Rarity: Unique` no clipboard e os atalhos padrão sem conflito com o Exiled Exchange 2. Os de `RewardText` cobrem as linhas reais do `exemplo.png`, do `exemplo2.png` e do `exemplo3.png` (quantidades `IX`/`Ix`/`lX`/`lx`/`LX` = `1`, `1Ox`/`lOx` = `10`), erros de OCR (`Gx`, `Ox`, `B1ades`, apóstrofos curvos), linhas desconhecidas/ruído da tela, quantidade em linha separada e repetidas — usando as linhas reais lidas por OCR nesses prints (os PNGs de `data/samples/` são locais e não versionados). O OCR do Windows em si é exercitado no teste visual abaixo (`PRICELENS_CAPTURE_PRINT`).
 
 ### Teste visual do overlay (opcional, em desenvolvimento)
 
@@ -265,7 +268,9 @@ Com `PRICELENS_CAPTURE_PRINT` apontando para um arquivo, o app simula o atalho d
 - **"O Windows protegeu o seu PC" (SmartScreen) ao abrir o `PriceLens.exe`**: o executável é portátil e não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**. Baixe sempre o ZIP pela página oficial de Releases.
 - **Overlay não aparece no jogo**: use **Janela sem bordas** (Borderless Windowed) nas opções do PoE 2 e rode o jogo em "Janela" ou "Tela cheia em janela". Fullscreen exclusivo e HDR/overlays de terceiros podem esconder a janela.
 - **Cliquei em — / Esc e "sumiu"**: o app continua na bandeja (ícone da lupa ao lado do relógio). Clique no ícone ou use o atalho de mostrar/esconder (`Ctrl+Shift+D` por padrão). Se o ícone estiver escondido na seta de ícones ocultos do Windows, arraste-o para a barra.
-- **Atalho não funciona**: outro app pode ter registrado `Ctrl+D` / `Ctrl+Shift+D` / `Ctrl+Alt+S`. Abra **⚙ Ajustes → Atalhos globais**, veja qual está **✗ em uso** e grave outro (ex.: `Alt+D`, `Control+Alt+D`, `Control+Shift+F9`). Em desenvolvimento, o console do `npm start` também informa se o registro falhou.
+- **Atalho não funciona**: outro app pode ter registrado `Alt+C` / `Control+Shift+D` / `Control+Alt+S`. Abra **⚙ Ajustes → Atalhos globais**, veja qual está **✗ em uso** e grave outro (ex.: `Alt+Q`, `Control+Shift+F9`). Em desenvolvimento, o console do `npm start` também informa se o registro falhou. Os padrões evitam os atalhos do Exiled Exchange 2 (`Ctrl+D`, `Ctrl+Alt+D`, `Alt+W`, `Shift+Space`, `F5`, `F9`, `F2`).
+- **Meu atalho `Ctrl+D` sumiu depois de atualizar**: a v1.1.0 trocou o padrão do item copiado para `Alt+C` para não conflitar com o Exiled Exchange 2. Grave o atalho que preferir em **⚙ Ajustes → Atalhos globais** (o `%APPDATA%\PriceLens\config.json` guarda o que você escolher).
+- **Item único sem anúncios no trade oficial**: pode não haver anúncio online naquele momento (ou o filtro de corrompido da variante exclui todos). Tente **Status dos anúncios = Qualquer status** em Ajustes ou use **Abrir no trade**.
 - **Print não reconhece nada / OCR falhou**: confira em **Do print → Texto lido no print** o que o OCR leu. Se o erro for "Nenhum pacote de OCR instalado no Windows", instale um idioma com OCR em Configurações → Hora e idioma → Idioma e região (de preferência inglês). Se o texto saiu truncado, deixe a lista de recompensas inteira visível e sem sobreposições e tente de novo.
 - **Print reconheceu só alguns itens**: abra **Texto lido no print** e compare com a tela. O caso mais comum era o `1x` de painéis de pergaminho lido como `IX` — já tratado (`IX`/`Ix`/`lX` = `1×`); se aparecer outro padrão de quantidade ou nome lido errado, abra uma issue com o print. Lembre de reiniciar o app depois de atualizar o código.
 - **O print saiu com o overlay na frente**: garanta que o jogo está em **Janela sem bordas**; em fullscreen exclusivo a captura pode vir preta ou com outra janela. O overlay é escondido ~0,35 s antes da captura para dar tempo de redesenhar a tela.

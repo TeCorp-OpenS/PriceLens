@@ -1,8 +1,8 @@
 {
   "name": "pricelens",
   "productName": "PriceLens",
-  "version": "1.0.0",
-  "description": "PriceLens - overlay para consultar precos de runas e recompensas de Runeshape do Path of Exile 2 (poe.ninja + trade oficial + print/OCR)",
+  "version": "1.1.0",
+  "description": "PriceLens - overlay para consultar precos de itens do Path of Exile 2: busca global do poe.ninja (exchange + unicos), Runeshape, trade oficial e print/OCR",
   "author": "TeCorp-OpenS",
   "license": "MIT",
   "repository": {

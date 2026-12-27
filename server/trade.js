@@ -17,7 +17,7 @@ const { loadConfig } = require('./config');
 
 const SEARCH_BASE = 'https://www.pathofexile.com/api/trade2/search/poe2/';
 const FETCH_BASE = 'https://www.pathofexile.com/api/trade2/fetch/';
-const UA = 'PriceLens/1.0 (overlay local de precos para Path of Exile 2; consulta pontual ao trade oficial)';
+const UA = 'PriceLens/1.1 (overlay local de precos para Path of Exile 2; consulta pontual ao trade oficial)';
 
 const cache = new Map(); // chave -> { expiresAt, data }
 let queue = Promise.resolve();
@@ -88,6 +88,38 @@ async function tradeRequest(url, { method = 'GET', body } = {}) {
   return json;
 }
 
+function normalizeKey(value) {
+  return String(value == null ? '' : value)
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/** Acha o item do snapshot pelo nome (exchange ou unico). */
+function findSnapshotItem(snapshot, name) {
+  const wanted = normalizeKey(name);
+  if (!wanted || !snapshot || !Array.isArray(snapshot.items)) return null;
+  return snapshot.items.find((it) => it && normalizeKey(it.name) === wanted) || null;
+}
+
+/**
+ * Corpo da busca no trade2 para um item unico: o trade busca por `name` (nome do unico) +
+ * `type` (tipo base); para linha corrompida, filtra corrupted=true.
+ */
+function buildUniqueQuery(item, line, status) {
+  const query = {
+    status: { option: status },
+    name: item.name,
+    type: (line && line.baseType) || item.baseType || '',
+  };
+  if (line && line.corrupted) {
+    query.filters = { misc_filters: { filters: { corrupted: { option: 'true' } } } };
+  }
+  return { query, sort: { price: 'asc' } };
+}
+
 function median(nums) {
   if (!nums.length) return null;
   const s = [...nums].sort((a, b) => a - b);
@@ -99,11 +131,21 @@ function median(nums) {
  * Preco no trade oficial para um item (busca por tipo exato, ordenado por preco).
  * snapshot = snapshot do poe.ninja (para converter moedas dos anuncios em Divine).
  */
-async function getTradePrice(league, name, snapshot, { force = false } = {}) {
+async function getTradePrice(league, name, snapshot, { force = false, lineKey = '' } = {}) {
   const cfg = loadConfig();
   const status = cfg.tradeStatus || 'online';
   const maxListings = Math.max(1, Math.min(10, Number(cfg.tradeMaxListings) || 8));
-  const key = `${league}|${status}|${name}`;
+
+  // Item unico: a busca usa nome + tipo base (e filtra corrompido quando a linha e corrompida).
+  const snapItem = findSnapshotItem(snapshot, name);
+  let uniqueLine = null;
+  let body = { query: { status: { option: status }, type: name }, sort: { price: 'asc' } };
+  let key = `${league}|${status}|${name}`;
+  if (snapItem && snapItem.kind === 'unique' && Array.isArray(snapItem.lines) && snapItem.lines.length) {
+    uniqueLine = snapItem.lines.find((l) => l.key === lineKey) || snapItem.lines[0];
+    body = buildUniqueQuery(snapItem, uniqueLine, status);
+    key = `${league}|${status}|unique|${uniqueLine.key}`;
+  }
   const now = Date.now();
   const cached = cache.get(key);
   if (!force && cached && now < cached.expiresAt) {
@@ -114,7 +156,7 @@ async function getTradePrice(league, name, snapshot, { force = false } = {}) {
   try {
     search = await schedule(() => tradeRequest(`${SEARCH_BASE}${encodeURIComponent(league)}`, {
       method: 'POST',
-      body: { query: { status: { option: status }, type: name }, sort: { price: 'asc' } },
+      body,
     }));
   } catch (e) {
     if (e.code === 'UNKNOWN_BASE_TYPE') {
@@ -181,4 +223,4 @@ function clearCache() {
   cache.clear();
 }
 
-module.exports = { TradeError, getTradePrice, clearCache, _median: median };
+module.exports = { TradeError, getTradePrice, clearCache, _median: median, _buildUniqueQuery: buildUniqueQuery, _findSnapshotItem: findSnapshotItem };
