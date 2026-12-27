@@ -1,0 +1,5005 @@
+{
+ "source": "poe2db.tw",
+ "sourceUrl": "https://poe2db.tw/us/Runeshape_Combinations",
+ "game": "poe2",
+ "fetchedAt": "2026-12-27T01:22:51.809Z",
+ "count": 324,
+ "itemRewardCount": 233,
+ "runeCount": 34,
+ "runes": [
+  "Adaptive Rune",
+  "Arcane Rune",
+  "Bait Rune",
+  "Bloodletting Rune",
+  "Bond Rune",
+  "Celestial Rune",
+  "Cold Rune",
+  "Cyclonic Rune",
+  "Death Rune",
+  "Earth Rune",
+  "Electrocuting Rune",
+  "Fire Rune",
+  "Life Rune",
+  "Lightning Rune",
+  "Momentum Rune",
+  "Moon Rune",
+  "Oath Rune",
+  "Opulent Rune",
+  "Power Rune",
+  "Prismatic Rune",
+  "Protective Rune",
+  "Rage Rune",
+  "Rebirth Rune",
+  "Sky Rune",
+  "Soul Rune",
+  "Stone Rune",
+  "Tempest Rune",
+  "Tidal Rune",
+  "Time Rune",
+  "Toxic Rune",
+  "Vision Rune",
+  "Volcanic Rune",
+  "Ward Rune",
+  "Wisdom Rune"
+ ],
+ "combos": [
+  {
+   "id": 1,
+   "reward": "Aldur's Legacy",
+   "rewardHref": "Aldurs_Legacy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Celestial Rune",
+    "Wisdom Rune",
+    "Power Rune",
+    "Prismatic Rune",
+    "Fire Rune",
+    "Death Rune",
+    "Earth Rune",
+    "Protective Rune",
+    "Time Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv78+",
+   "act": ""
+  },
+  {
+   "id": 2,
+   "reward": "Medved's Boon",
+   "rewardHref": "Medveds_Boon",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Wisdom Rune",
+    "Power Rune",
+    "Prismatic Rune",
+    "Rage Rune",
+    "Volcanic Rune",
+    "Life Rune",
+    "Protective Rune",
+    "Time Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv78+",
+   "act": ""
+  },
+  {
+   "id": 3,
+   "reward": "Uhtred's Boon",
+   "rewardHref": "Uhtreds_Boon",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Wisdom Rune",
+    "Power Rune",
+    "Prismatic Rune",
+    "Lightning Rune",
+    "Soul Rune",
+    "Arcane Rune",
+    "Protective Rune",
+    "Time Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv78+",
+   "act": ""
+  },
+  {
+   "id": 4,
+   "reward": "Vorana's Boon",
+   "rewardHref": "Voranas_Boon",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Wisdom Rune",
+    "Power Rune",
+    "Prismatic Rune",
+    "Toxic Rune",
+    "Moon Rune",
+    "Tidal Rune",
+    "Protective Rune",
+    "Time Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv78+",
+   "act": ""
+  },
+  {
+   "id": 5,
+   "reward": "Olroth's Boon",
+   "rewardHref": "Olroths_Boon",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Wisdom Rune",
+    "Power Rune",
+    "Prismatic Rune",
+    "Cold Rune",
+    "Rebirth Rune",
+    "Adaptive Rune",
+    "Protective Rune",
+    "Time Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv78+",
+   "act": ""
+  },
+  {
+   "id": 6,
+   "reward": "Krillson's Bay Key",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "other",
+   "inputs": [
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune",
+    "Bait Rune"
+   ],
+   "level": "Lv78+",
+   "act": ""
+  },
+  {
+   "id": 7,
+   "reward": "Mirror of Kalandra",
+   "rewardHref": "Mirror_of_Kalandra",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Power Rune",
+    "Opulent Rune",
+    "Time Rune",
+    "Oath Rune",
+    "Death Rune",
+    "Soul Rune",
+    "Bond Rune",
+    "Earth Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 8,
+   "reward": "Hinekora's Lock",
+   "rewardHref": "Hinekoras_Lock",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Opulent Rune",
+    "Power Rune",
+    "Ward Rune",
+    "Rebirth Rune",
+    "Bond Rune",
+    "Life Rune",
+    "Time Rune",
+    "Death Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 9,
+   "reward": "Perfect Chaos Orb",
+   "rewardHref": "Perfect_Chaos_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Sky Rune",
+    "Oath Rune",
+    "Rage Rune",
+    "Earth Rune",
+    "Power Rune",
+    "Tempest Rune",
+    "Life Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 10,
+   "reward": "Perfect Exalted Orb",
+   "rewardHref": "Perfect_Exalted_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Life Rune",
+    "Soul Rune",
+    "Stone Rune",
+    "Bond Rune",
+    "Oath Rune",
+    "Power Rune",
+    "Death Rune",
+    "Toxic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 11,
+   "reward": "Divine Orb",
+   "rewardHref": "Divine_Orb",
+   "rewardQty": 10,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Soul Rune",
+    "Power Rune",
+    "Life Rune",
+    "Vision Rune",
+    "Celestial Rune",
+    "Toxic Rune",
+    "Prismatic Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 12,
+   "reward": "Orb of Annulment",
+   "rewardHref": "Orb_of_Annulment",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Arcane Rune",
+    "Vision Rune",
+    "Rebirth Rune",
+    "Cyclonic Rune",
+    "Lightning Rune",
+    "Prismatic Rune",
+    "Electrocuting Rune",
+    "Power Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 13,
+   "reward": "Orb of Chance",
+   "rewardHref": "Orb_of_Chance",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Celestial Rune",
+    "Opulent Rune",
+    "Moon Rune",
+    "Ward Rune",
+    "Earth Rune",
+    "Protective Rune",
+    "Prismatic Rune",
+    "Rebirth Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 14,
+   "reward": "Very Rare Unique item",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Wisdom Rune",
+    "Moon Rune",
+    "Power Rune",
+    "Earth Rune",
+    "Protective Rune",
+    "Prismatic Rune",
+    "Rebirth Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 15,
+   "reward": "Perfect Flux",
+   "rewardHref": "Perfect_Flux",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Wisdom Rune",
+    "Opulent Rune",
+    "Oath Rune",
+    "Life Rune",
+    "Power Rune",
+    "Time Rune",
+    "Celestial Rune",
+    "Lightning Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 16,
+   "reward": "Perfect Regal Orb",
+   "rewardHref": "Perfect_Regal_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Toxic Rune",
+    "Soul Rune",
+    "Moon Rune",
+    "Adaptive Rune",
+    "Rebirth Rune",
+    "Opulent Rune",
+    "Power Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 17,
+   "reward": "Perfect Orb of Transmutation",
+   "rewardHref": "Perfect_Orb_of_Transmutation",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Death Rune",
+    "Opulent Rune",
+    "Tempest Rune",
+    "Time Rune",
+    "Life Rune",
+    "Moon Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 18,
+   "reward": "Perfect Orb of Augmentation",
+   "rewardHref": "Perfect_Orb_of_Augmentation",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Time Rune",
+    "Opulent Rune",
+    "Fire Rune",
+    "Time Rune",
+    "Vision Rune",
+    "Bloodletting Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 19,
+   "reward": "Serle's Triumph",
+   "rewardHref": "Serles_Triumph",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Wisdom Rune",
+    "Momentum Rune",
+    "Protective Rune",
+    "Moon Rune",
+    "Power Rune",
+    "Oath Rune",
+    "Sky Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 20,
+   "reward": "Uhtred's Sidereus",
+   "rewardHref": "Uhtreds_Sidereus",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Time Rune",
+    "Bond Rune",
+    "Moon Rune",
+    "Cyclonic Rune",
+    "Power Rune",
+    "Volcanic Rune",
+    "Opulent Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 21,
+   "reward": "Medved's Tending",
+   "rewardHref": "Medveds_Tending",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Bond Rune",
+    "Protective Rune",
+    "Prismatic Rune",
+    "Power Rune",
+    "Life Rune",
+    "Opulent Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 22,
+   "reward": "Kolr's Hunt",
+   "rewardHref": "Kolrs_Hunt",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Bond Rune",
+    "Sky Rune",
+    "Tempest Rune",
+    "Power Rune",
+    "Rage Rune",
+    "Opulent Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 23,
+   "reward": "Thrud's Might",
+   "rewardHref": "Thruds_Might",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Bond Rune",
+    "Earth Rune",
+    "Death Rune",
+    "Power Rune",
+    "Ward Rune",
+    "Opulent Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 24,
+   "reward": "Katla's Gloom",
+   "rewardHref": "Katlas_Gloom",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Bond Rune",
+    "Death Rune",
+    "Rebirth Rune",
+    "Power Rune",
+    "Vision Rune",
+    "Opulent Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 25,
+   "reward": "Vorana's Carnage",
+   "rewardHref": "Voranas_Carnage",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Bond Rune",
+    "Cold Rune",
+    "Fire Rune",
+    "Power Rune",
+    "Bloodletting Rune",
+    "Opulent Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 26,
+   "reward": "The Runefather's Alloy",
+   "rewardHref": "The_Runefathers_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Rebirth Rune",
+    "Time Rune",
+    "Cold Rune",
+    "Power Rune",
+    "Prismatic Rune",
+    "Moon Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 27,
+   "reward": "The Runebinder's Alloy",
+   "rewardHref": "The_Runebinders_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Rebirth Rune",
+    "Soul Rune",
+    "Cyclonic Rune",
+    "Power Rune",
+    "Lightning Rune",
+    "Bloodletting Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 28,
+   "reward": "Cadigan's Epiphany",
+   "rewardHref": "Cadigans_Epiphany",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Wisdom Rune",
+    "Sky Rune",
+    "Oath Rune",
+    "Protective Rune",
+    "Power Rune",
+    "Soul Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 29,
+   "reward": "Betrayal of Aldur",
+   "rewardHref": "Betrayal_of_Aldur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Soul Rune",
+    "Toxic Rune",
+    "Bond Rune",
+    "Death Rune",
+    "Power Rune",
+    "Wisdom Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 30,
+   "reward": "Astrid's Creativity",
+   "rewardHref": "Astrids_Creativity",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Wisdom Rune",
+    "Arcane Rune",
+    "Time Rune",
+    "Adaptive Rune",
+    "Power Rune",
+    "Volcanic Rune",
+    "Death Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 31,
+   "reward": "Ire of Aldur",
+   "rewardHref": "Ire_of_Aldur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Soul Rune",
+    "Lightning Rune",
+    "Electrocuting Rune",
+    "Sky Rune",
+    "Power Rune",
+    "Wisdom Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 32,
+   "reward": "Passion of Aldur",
+   "rewardHref": "Passion_of_Aldur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Soul Rune",
+    "Fire Rune",
+    "Rage Rune",
+    "Life Rune",
+    "Power Rune",
+    "Wisdom Rune",
+    "Earth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 33,
+   "reward": "Breath of Aldur",
+   "rewardHref": "Breath_of_Aldur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Soul Rune",
+    "Cold Rune",
+    "Cyclonic Rune",
+    "Tidal Rune",
+    "Power Rune",
+    "Wisdom Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 34,
+   "reward": "Transcendent Alloy",
+   "rewardHref": "Transcendent_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Rebirth Rune",
+    "Momentum Rune",
+    "Rage Rune",
+    "Power Rune",
+    "Electrocuting Rune",
+    "Death Rune"
+   ],
+   "level": "Lv70+",
+   "act": "Act2"
+  },
+  {
+   "id": 35,
+   "reward": "Celestial Alloy",
+   "rewardHref": "Celestial_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Rebirth Rune",
+    "Celestial Rune",
+    "Adaptive Rune",
+    "Power Rune",
+    "Soul Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv70+",
+   "act": "Act2"
+  },
+  {
+   "id": 36,
+   "reward": "Orb of Annulment",
+   "rewardHref": "Orb_of_Annulment",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Arcane Rune",
+    "Vision Rune",
+    "Rebirth Rune",
+    "Cyclonic Rune",
+    "Lightning Rune",
+    "Power Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 37,
+   "reward": "Aldur's Saga",
+   "rewardHref": "Aldurs_Saga",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Wisdom Rune",
+    "Vision Rune",
+    "Life Rune",
+    "Ward Rune",
+    "Power Rune",
+    "Arcane Rune",
+    "Time Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 38,
+   "reward": "Chaos Orb",
+   "rewardHref": "Chaos_Orb",
+   "rewardQty": 10,
+   "rewardKind": "item",
+   "inputs": [
+    "Wisdom Rune",
+    "Vision Rune",
+    "Rebirth Rune",
+    "Rage Rune",
+    "Power Rune",
+    "Arcane Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 39,
+   "reward": "Thaumaturgic Flux (Level 20)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_20%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune",
+    "Arcane Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 40,
+   "reward": "Orb of Annulment",
+   "rewardHref": "Orb_of_Annulment",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Momentum Rune",
+    "Rebirth Rune",
+    "Time Rune",
+    "Moon Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 41,
+   "reward": "Orb of Chance",
+   "rewardHref": "Orb_of_Chance",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Celestial Rune",
+    "Soul Rune",
+    "Bloodletting Rune",
+    "Rage Rune",
+    "Sky Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 42,
+   "reward": "Sovereign Alloy",
+   "rewardHref": "Sovereign_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Rebirth Rune",
+    "Moon Rune",
+    "Toxic Rune",
+    "Power Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": "Act2"
+  },
+  {
+   "id": 43,
+   "reward": "Perfect Chaos Orb",
+   "rewardHref": "Perfect_Chaos_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Celestial Rune",
+    "Oath Rune",
+    "Power Rune",
+    "Opulent Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 44,
+   "reward": "Divine Orb",
+   "rewardHref": "Divine_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Soul Rune",
+    "Power Rune",
+    "Life Rune",
+    "Vision Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 45,
+   "reward": "Uncut Skill Gem (Level 20)",
+   "rewardHref": "Uncut_Skill_Gem_%28Level_20%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Fire Rune",
+    "Death Rune",
+    "Wisdom Rune",
+    "Protective Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 46,
+   "reward": "Uncut Spirit Gem (Level 20)",
+   "rewardHref": "Uncut_Spirit_Gem_%28Level_20%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Arcane Rune",
+    "Soul Rune",
+    "Wisdom Rune",
+    "Prismatic Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 47,
+   "reward": "Void Flux",
+   "rewardHref": "Void_Flux",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Time Rune",
+    "Adaptive Rune",
+    "Soul Rune",
+    "Power Rune",
+    "Death Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 48,
+   "reward": "Perfect Exalted Orb",
+   "rewardHref": "Perfect_Exalted_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Life Rune",
+    "Earth Rune",
+    "Power Rune",
+    "Opulent Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 49,
+   "reward": "Farrul's Rune of the Chase",
+   "rewardHref": "Farruls_Rune_of_the_Chase",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Time Rune",
+    "Bloodletting Rune",
+    "Cyclonic Rune",
+    "Wisdom Rune",
+    "Death Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 50,
+   "reward": "Hedgewitch Assandra's Rune of Wisdom",
+   "rewardHref": "Hedgewitch_Assandras_Rune_of_Wisdom",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Time Rune",
+    "Ward Rune",
+    "Arcane Rune",
+    "Wisdom Rune",
+    "Sky Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 51,
+   "reward": "Countess Seske's Rune of Archery",
+   "rewardHref": "Countess_Seskes_Rune_of_Archery",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Time Rune",
+    "Tempest Rune",
+    "Sky Rune",
+    "Wisdom Rune",
+    "Ward Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 52,
+   "reward": "Crackling Flux",
+   "rewardHref": "Crackling_Flux",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Celestial Rune",
+    "Prismatic Rune",
+    "Electrocuting Rune",
+    "Oath Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 53,
+   "reward": "Blazing Flux",
+   "rewardHref": "Blazing_Flux",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Fire Rune",
+    "Earth Rune",
+    "Prismatic Rune",
+    "Soul Rune",
+    "Rage Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 54,
+   "reward": "Chilling Flux",
+   "rewardHref": "Chilling_Flux",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Cyclonic Rune",
+    "Prismatic Rune",
+    "Death Rune",
+    "Tidal Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 55,
+   "reward": "Rain of Blades",
+   "rewardHref": "/us/Rain_of_Blades",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Sky Rune",
+    "Ward Rune",
+    "Arcane Rune",
+    "Stone Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 56,
+   "reward": "Wardbound Minions",
+   "rewardHref": "/us/Wardbound_Minions",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Sky Rune",
+    "Toxic Rune",
+    "Protective Rune",
+    "Oath Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 57,
+   "reward": "Voltaic Barrier",
+   "rewardHref": "/us/Voltaic_Barrier",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Sky Rune",
+    "Earth Rune",
+    "Stone Rune",
+    "Death Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 58,
+   "reward": "Hollow Shell",
+   "rewardHref": "/us/Hollow_Shell",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Sky Rune",
+    "Bloodletting Rune",
+    "Prismatic Rune",
+    "Life Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 59,
+   "reward": "Explosive Transmutation",
+   "rewardHref": "/us/Explosive_Transmutation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Sky Rune",
+    "Fire Rune",
+    "Volcanic Rune",
+    "Bond Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 60,
+   "reward": "Animus Splinters",
+   "rewardHref": "/us/Animus_Splinters",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Sky Rune",
+    "Adaptive Rune",
+    "Rage Rune",
+    "Soul Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 61,
+   "reward": "Olroth's Saga",
+   "rewardHref": "Olroths_Saga",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Vision Rune",
+    "Time Rune",
+    "Celestial Rune",
+    "Wisdom Rune",
+    "Power Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 62,
+   "reward": "Vorana's Saga",
+   "rewardHref": "Voranas_Saga",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Vision Rune",
+    "Bond Rune",
+    "Time Rune",
+    "Wisdom Rune",
+    "Toxic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 63,
+   "reward": "Uhtred's Saga",
+   "rewardHref": "Uhtreds_Saga",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Vision Rune",
+    "Stone Rune",
+    "Arcane Rune",
+    "Wisdom Rune",
+    "Time Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 64,
+   "reward": "Medved's Saga",
+   "rewardHref": "Medveds_Saga",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Vision Rune",
+    "Bloodletting Rune",
+    "Moon Rune",
+    "Time Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 65,
+   "reward": "Greater Regal Orb",
+   "rewardHref": "Greater_Regal_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Cyclonic Rune",
+    "Momentum Rune",
+    "Moon Rune",
+    "Opulent Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 66,
+   "reward": "Greater Chaos Orb",
+   "rewardHref": "Greater_Chaos_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Ward Rune",
+    "Rage Rune",
+    "Volcanic Rune",
+    "Opulent Rune",
+    "Time Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 67,
+   "reward": "Greater Exalted Orb",
+   "rewardHref": "Greater_Exalted_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Arcane Rune",
+    "Bond Rune",
+    "Electrocuting Rune",
+    "Opulent Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 68,
+   "reward": "Skyfall",
+   "rewardHref": "/us/Skyfall",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Celestial Rune",
+    "Protective Rune",
+    "Ward Rune",
+    "Wisdom Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 69,
+   "reward": "Triskelion Cascade",
+   "rewardHref": "/us/Triskelion_Cascade",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Celestial Rune",
+    "Stone Rune",
+    "Ward Rune",
+    "Wisdom Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 70,
+   "reward": "Runic Reprieve",
+   "rewardHref": "/us/Runic_Reprieve",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Prismatic Rune",
+    "Rebirth Rune",
+    "Ward Rune",
+    "Wisdom Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 71,
+   "reward": "Leylines",
+   "rewardHref": "/us/Leylines",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Celestial Rune",
+    "Rebirth Rune",
+    "Ward Rune",
+    "Wisdom Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 72,
+   "reward": "Animus Exchange",
+   "rewardHref": "/us/Animus_Exchange",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Prismatic Rune",
+    "Electrocuting Rune",
+    "Ward Rune",
+    "Wisdom Rune",
+    "Oath Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 73,
+   "reward": "Thaumaturgic Flux (Level 19)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_19%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Earth Rune",
+    "Ward Rune",
+    "Bloodletting Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 74,
+   "reward": "Divine Orb",
+   "rewardHref": "Divine_Orb",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Soul Rune",
+    "Power Rune",
+    "Life Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 75,
+   "reward": "Thane Girt's Rune of Wildness",
+   "rewardHref": "Thane_Girts_Rune_of_Wildness",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Bond Rune",
+    "Rage Rune",
+    "Time Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 76,
+   "reward": "Courtesan Mannan's Rune of Cruelty",
+   "rewardHref": "Courtesan_Mannans_Rune_of_Cruelty",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Cold Rune",
+    "Toxic Rune",
+    "Time Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 77,
+   "reward": "Saqawal's Rune of Memory",
+   "rewardHref": "Saqawals_Rune_of_Memory",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Sky Rune",
+    "Soul Rune",
+    "Time Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 78,
+   "reward": "Thane Grannell's Rune of Mastery",
+   "rewardHref": "Thane_Grannells_Rune_of_Mastery",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Electrocuting Rune",
+    "Bond Rune",
+    "Tidal Rune",
+    "Time Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 79,
+   "reward": "Perfect Orb of Transmutation",
+   "rewardHref": "Perfect_Orb_of_Transmutation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Death Rune",
+    "Sky Rune",
+    "Oath Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 80,
+   "reward": "Perfect Orb of Augmentation",
+   "rewardHref": "Perfect_Orb_of_Augmentation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Time Rune",
+    "Sky Rune",
+    "Tidal Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 81,
+   "reward": "Farrul's Rune of Grace",
+   "rewardHref": "Farruls_Rune_of_Grace",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Bloodletting Rune",
+    "Adaptive Rune",
+    "Time Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 82,
+   "reward": "Fenumus' Rune of Agony",
+   "rewardHref": "Fenumus_Rune_of_Agony",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Toxic Rune",
+    "Adaptive Rune",
+    "Time Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 83,
+   "reward": "Saqawal's Rune of the Sky",
+   "rewardHref": "Saqawals_Rune_of_the_Sky",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Sky Rune",
+    "Bloodletting Rune",
+    "Time Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 84,
+   "reward": "The Greatwolf's Rune of Willpower",
+   "rewardHref": "The_Greatwolfs_Rune_of_Willpower",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Rage Rune",
+    "Toxic Rune",
+    "Time Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 85,
+   "reward": "The Greatwolf's Rune of Claws",
+   "rewardHref": "The_Greatwolfs_Rune_of_Claws",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Rage Rune",
+    "Momentum Rune",
+    "Time Rune",
+    "Toxic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 86,
+   "reward": "Thane Leld's Rune of Spring",
+   "rewardHref": "Thane_Lelds_Rune_of_Spring",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Bond Rune",
+    "Volcanic Rune",
+    "Time Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 87,
+   "reward": "Lady Hestra's Rune of Winter",
+   "rewardHref": "Lady_Hestras_Rune_of_Winter",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Cold Rune",
+    "Cyclonic Rune",
+    "Time Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 88,
+   "reward": "Thane Myrk's Rune of Summer",
+   "rewardHref": "Thane_Myrks_Rune_of_Summer",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Fire Rune",
+    "Bond Rune",
+    "Rage Rune",
+    "Time Rune",
+    "Death Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 89,
+   "reward": "Fenumus' Rune of Draining",
+   "rewardHref": "Fenumus_Rune_of_Draining",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Toxic Rune",
+    "Cold Rune",
+    "Time Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 90,
+   "reward": "Fenumus' Rune of Spinning",
+   "rewardHref": "Fenumus_Rune_of_Spinning",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Toxic Rune",
+    "Tempest Rune",
+    "Time Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 91,
+   "reward": "Craiceann's Rune of Recovery",
+   "rewardHref": "Craiceanns_Rune_of_Recovery",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Tidal Rune",
+    "Soul Rune",
+    "Time Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 92,
+   "reward": "Farrul's Rune of the Hunt",
+   "rewardHref": "Farruls_Rune_of_the_Hunt",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Bloodletting Rune",
+    "Bond Rune",
+    "Time Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 93,
+   "reward": "Saqawal's Rune of Erosion",
+   "rewardHref": "Saqawals_Rune_of_Erosion",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Sky Rune",
+    "Vision Rune",
+    "Time Rune",
+    "Toxic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 94,
+   "reward": "Craiceann's Rune of Warding",
+   "rewardHref": "Craiceanns_Rune_of_Warding",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Life Rune",
+    "Tidal Rune",
+    "Cold Rune",
+    "Time Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 95,
+   "reward": "Chaos Orb",
+   "rewardHref": "Chaos_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Oath Rune",
+    "Death Rune",
+    "Rebirth Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 96,
+   "reward": "Mystic Alloy",
+   "rewardHref": "Mystic_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Rebirth Rune",
+    "Time Rune",
+    "Arcane Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv70+",
+   "act": "Act2"
+  },
+  {
+   "id": 97,
+   "reward": "Masterwork Rune",
+   "rewardHref": "Masterwork_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Wisdom Rune",
+    "Sky Rune",
+    "Arcane Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 98,
+   "reward": "Prismatic Alloy",
+   "rewardHref": "Prismatic_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Rebirth Rune",
+    "Adaptive Rune",
+    "Opulent Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": "Act2"
+  },
+  {
+   "id": 99,
+   "reward": "Perfect Jeweller's Orb",
+   "rewardHref": "Perfect_Jewellers_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Adaptive Rune",
+    "Death Rune",
+    "Life Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 100,
+   "reward": "Rare Unique Item",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Wisdom Rune",
+    "Protective Rune",
+    "Rage Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 101,
+   "reward": "Orb of Chance",
+   "rewardHref": "Orb_of_Chance",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Celestial Rune",
+    "Time Rune",
+    "Rage Rune",
+    "Bloodletting Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 102,
+   "reward": "Verisium Manifestations",
+   "rewardHref": "/us/Verisium_Manifestations",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Lightning Rune",
+    "Ward Rune",
+    "Cold Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 103,
+   "reward": "Powered by Verisium",
+   "rewardHref": "/us/Powered_by_Verisium",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Earth Rune",
+    "Ward Rune",
+    "Vision Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 104,
+   "reward": "Remnants of Kalguur",
+   "rewardHref": "/us/Remnants_of_Kalguur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Tempest Rune",
+    "Ward Rune",
+    "Lightning Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 105,
+   "reward": "Grim Pillars",
+   "rewardHref": "/us/Grim_Pillars",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Earth Rune",
+    "Ward Rune",
+    "Momentum Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 106,
+   "reward": "Bitter Dead",
+   "rewardHref": "/us/Bitter_Dead",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Prismatic Rune",
+    "Ward Rune",
+    "Toxic Rune",
+    "Soul Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 107,
+   "reward": "Conductive Runes",
+   "rewardHref": "/us/Conductive_Runes",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Lightning Rune",
+    "Vision Rune",
+    "Vision Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 108,
+   "reward": "Repulsion",
+   "rewardHref": "/us/Repulsion",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Earth Rune",
+    "Protective Rune",
+    "Lightning Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 109,
+   "reward": "Frostflame Nova",
+   "rewardHref": "/us/Frostflame_Nova",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Lightning Rune",
+    "Fire Rune",
+    "Momentum Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 110,
+   "reward": "Fragments Of The Past",
+   "rewardHref": "/us/Fragments_Of_The_Past",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Tempest Rune",
+    "Lightning Rune",
+    "Toxic Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 111,
+   "reward": "Eternal March",
+   "rewardHref": "/us/Eternal_March",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Prismatic Rune",
+    "Protective Rune",
+    "Rebirth Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 112,
+   "reward": "Detonate Living",
+   "rewardHref": "/us/Detonate_Living",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Volcanic Rune",
+    "Celestial Rune",
+    "Fire Rune",
+    "Life Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 113,
+   "reward": "Greater Orb of Transmutation",
+   "rewardHref": "Greater_Orb_of_Transmutation",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Fire Rune",
+    "Cold Rune",
+    "Adaptive Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 114,
+   "reward": "Greater Orb of Augmentation",
+   "rewardHref": "Greater_Orb_of_Augmentation",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Arcane Rune",
+    "Electrocuting Rune",
+    "Adaptive Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 115,
+   "reward": "Warding Rune of Hollowing",
+   "rewardHref": "Warding_Rune_of_Hollowing",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Lightning Rune",
+    "Soul Rune",
+    "Stone Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 116,
+   "reward": "Warding Rune of Bodyguards",
+   "rewardHref": "Warding_Rune_of_Bodyguards",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Protective Rune",
+    "Oath Rune",
+    "Stone Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 117,
+   "reward": "Warding Rune of Equinox",
+   "rewardHref": "Warding_Rune_of_Equinox",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Tempest Rune",
+    "Protective Rune",
+    "Stone Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 118,
+   "reward": "Warding Rune of Obsession",
+   "rewardHref": "Warding_Rune_of_Obsession",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Life Rune",
+    "Rage Rune",
+    "Stone Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 119,
+   "reward": "Warding Rune of Armature",
+   "rewardHref": "Warding_Rune_of_Armature",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Volcanic Rune",
+    "Bond Rune",
+    "Stone Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 120,
+   "reward": "5x Random Currency",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-currency",
+   "inputs": [
+    "Adaptive Rune",
+    "Opulent Rune",
+    "Death Rune",
+    "Tempest Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 121,
+   "reward": "Uncut Skill Gem (Level 19)",
+   "rewardHref": "Uncut_Skill_Gem_%28Level_19%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Fire Rune",
+    "Electrocuting Rune",
+    "Cold Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 122,
+   "reward": "Uncut Spirit Gem (Level 19)",
+   "rewardHref": "Uncut_Spirit_Gem_%28Level_19%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Arcane Rune",
+    "Prismatic Rune",
+    "Life Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv70+",
+   "act": ""
+  },
+  {
+   "id": 123,
+   "reward": "Divine Orb",
+   "rewardHref": "Divine_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Death Rune",
+    "Soul Rune",
+    "Power Rune",
+    "Life Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 124,
+   "reward": "Greater Chaos Orb",
+   "rewardHref": "Greater_Chaos_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Electrocuting Rune",
+    "Rage Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 125,
+   "reward": "Greater Exalted Orb",
+   "rewardHref": "Greater_Exalted_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Arcane Rune",
+    "Bond Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 126,
+   "reward": "Greater Regal Orb",
+   "rewardHref": "Greater_Regal_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Oath Rune",
+    "Cyclonic Rune",
+    "Life Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 127,
+   "reward": "Unique Ring",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Sky Rune",
+    "Cold Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 128,
+   "reward": "Unique Belt",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Bond Rune",
+    "Ward Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 129,
+   "reward": "Unique Amulet",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Cold Rune",
+    "Fire Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 130,
+   "reward": "Ancient Rune of Witchcraft",
+   "rewardHref": "Ancient_Rune_of_Witchcraft",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Bloodletting Rune",
+    "Celestial Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 131,
+   "reward": "Ancient Rune of Decay",
+   "rewardHref": "Ancient_Rune_of_Decay",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Adaptive Rune",
+    "Arcane Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 132,
+   "reward": "Ancient Rune of Discovery",
+   "rewardHref": "Ancient_Rune_of_Discovery",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Celestial Rune",
+    "Sky Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 133,
+   "reward": "Ancient Rune of Control",
+   "rewardHref": "Ancient_Rune_of_Control",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Adaptive Rune",
+    "Moon Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 134,
+   "reward": "Ancient Rune of Prowess",
+   "rewardHref": "Ancient_Rune_of_Prowess",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Momentum Rune",
+    "Arcane Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 135,
+   "reward": "Ancient Rune of Shattering",
+   "rewardHref": "Ancient_Rune_of_Shattering",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Tidal Rune",
+    "Lightning Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 136,
+   "reward": "Ancient Rune of the Titan",
+   "rewardHref": "Ancient_Rune_of_the_Titan",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Bloodletting Rune",
+    "Rage Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 137,
+   "reward": "Rune of Confrontation",
+   "rewardHref": "Rune_of_Confrontation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Tidal Rune",
+    "Electrocuting Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 138,
+   "reward": "Rune of Vital Flame",
+   "rewardHref": "Rune_of_Vital_Flame",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Lightning Rune",
+    "Earth Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 139,
+   "reward": "Ancient Rune of Mechanism",
+   "rewardHref": "Ancient_Rune_of_Mechanism",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Lightning Rune",
+    "Fire Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 140,
+   "reward": "Ancient Rune of Blades",
+   "rewardHref": "Ancient_Rune_of_Blades",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Cyclonic Rune",
+    "Stone Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 141,
+   "reward": "Ancient Rune of Extraction",
+   "rewardHref": "Ancient_Rune_of_Extraction",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Bloodletting Rune",
+    "Ward Rune",
+    "Earth Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 142,
+   "reward": "Ancient Rune of Dueling",
+   "rewardHref": "Ancient_Rune_of_Dueling",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Earth Rune",
+    "Stone Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 143,
+   "reward": "Ancient Rune of Retaliation",
+   "rewardHref": "Ancient_Rune_of_Retaliation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Sky Rune",
+    "Momentum Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 144,
+   "reward": "Ancient Rune of Detonation",
+   "rewardHref": "Ancient_Rune_of_Detonation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Toxic Rune",
+    "Adaptive Rune",
+    "Tempest Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 145,
+   "reward": "Ancient Rune of Animosity",
+   "rewardHref": "Ancient_Rune_of_Animosity",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Momentum Rune",
+    "Rage Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 146,
+   "reward": "Ancient Rune of the Horde",
+   "rewardHref": "Ancient_Rune_of_the_Horde",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Bloodletting Rune",
+    "Momentum Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 147,
+   "reward": "Ancient Rune of Splinters",
+   "rewardHref": "Ancient_Rune_of_Splinters",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Tempest Rune",
+    "Lightning Rune",
+    "Opulent Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act4"
+  },
+  {
+   "id": 148,
+   "reward": "Rune of Reach",
+   "rewardHref": "Rune_of_Reach",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Momentum Rune",
+    "Lightning Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 149,
+   "reward": "Rune of Consistency",
+   "rewardHref": "Rune_of_Consistency",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Cyclonic Rune",
+    "Momentum Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 150,
+   "reward": "Rune of the Blossom",
+   "rewardHref": "Rune_of_the_Blossom",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Cyclonic Rune",
+    "Lightning Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 151,
+   "reward": "Rune of the Prism",
+   "rewardHref": "Rune_of_the_Prism",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Electrocuting Rune",
+    "Fire Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 152,
+   "reward": "Rune of Foundations",
+   "rewardHref": "Rune_of_Foundations",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Cyclonic Rune",
+    "Fire Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 153,
+   "reward": "Rune of Accumulation",
+   "rewardHref": "Rune_of_Accumulation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Cyclonic Rune",
+    "Fire Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 154,
+   "reward": "Rune of Renown",
+   "rewardHref": "Rune_of_Renown",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Electrocuting Rune",
+    "Fire Rune",
+    "Life Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 155,
+   "reward": "Rune of Culmination",
+   "rewardHref": "Rune_of_Culmination",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Prismatic Rune",
+    "Cold Rune",
+    "Life Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 156,
+   "reward": "Rune of Liberation",
+   "rewardHref": "Rune_of_Liberation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Cyclonic Rune",
+    "Cold Rune",
+    "Life Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 157,
+   "reward": "Rune of the Hunt",
+   "rewardHref": "Rune_of_the_Hunt",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Electrocuting Rune",
+    "Cold Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 158,
+   "reward": "Rune of Vitality",
+   "rewardHref": "Rune_of_Vitality",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Electrocuting Rune",
+    "Cold Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 159,
+   "reward": "Unique Jewellery",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Toxic Rune",
+    "Moon Rune",
+    "Wisdom Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 160,
+   "reward": "Swift Alloy",
+   "rewardHref": "Swift_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Rebirth Rune",
+    "Soul Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv65-74",
+   "act": "Act2"
+  },
+  {
+   "id": 161,
+   "reward": "Greater Jeweller's Orb",
+   "rewardHref": "Greater_Jewellers_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Oath Rune",
+    "Adaptive Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 162,
+   "reward": "Cyclonic Alloy",
+   "rewardHref": "Cyclonic_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Rebirth Rune",
+    "Tidal Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 163,
+   "reward": "Chaos Orb",
+   "rewardHref": "Chaos_Orb",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Oath Rune",
+    "Fire Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 164,
+   "reward": "Orb of Alchemy",
+   "rewardHref": "Orb_of_Alchemy",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Moon Rune",
+    "Tidal Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 165,
+   "reward": "Warding Rune of Symbiosis",
+   "rewardHref": "Warding_Rune_of_Symbiosis",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Ward Rune",
+    "Life Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 166,
+   "reward": "Warding Rune of Salvaging",
+   "rewardHref": "Warding_Rune_of_Salvaging",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Ward Rune",
+    "Moon Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 167,
+   "reward": "Warding Rune of Annihilation",
+   "rewardHref": "Warding_Rune_of_Annihilation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Ward Rune",
+    "Electrocuting Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 168,
+   "reward": "Warding Rune of Heart",
+   "rewardHref": "Warding_Rune_of_Heart",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Electrocuting Rune",
+    "Ward Rune",
+    "Vision Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 169,
+   "reward": "Warding Rune of Glancing",
+   "rewardHref": "Warding_Rune_of_Glancing",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Ward Rune",
+    "Protective Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 170,
+   "reward": "Warding Rune of Stability",
+   "rewardHref": "Warding_Rune_of_Stability",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Ward Rune",
+    "Arcane Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 171,
+   "reward": "Gemcutter's Prism",
+   "rewardHref": "Gemcutters_Prism",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Soul Rune",
+    "Vision Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 172,
+   "reward": "Glassblower's Bauble",
+   "rewardHref": "Glassblowers_Bauble",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Toxic Rune",
+    "Tidal Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 173,
+   "reward": "Exalted Orb",
+   "rewardHref": "Exalted_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Moon Rune",
+    "Soul Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 174,
+   "reward": "Unique Sword",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Rage Rune",
+    "Wisdom Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 175,
+   "reward": "Unique Wand",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Arcane Rune",
+    "Wisdom Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 176,
+   "reward": "Unique Two Hand Mace",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Rage Rune",
+    "Wisdom Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 177,
+   "reward": "Unique Talisman",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Rage Rune",
+    "Wisdom Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 178,
+   "reward": "Unique Staff",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Arcane Rune",
+    "Wisdom Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 179,
+   "reward": "Unique Spear",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Rage Rune",
+    "Wisdom Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 180,
+   "reward": "Unique Shield",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Protective Rune",
+    "Wisdom Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 181,
+   "reward": "Unique Sceptre",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Protective Rune",
+    "Wisdom Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 182,
+   "reward": "Unique Quiver",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Protective Rune",
+    "Wisdom Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 183,
+   "reward": "Unique Quarterstaff",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Rage Rune",
+    "Wisdom Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 184,
+   "reward": "Unique One Hand Mace",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Rage Rune",
+    "Wisdom Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 185,
+   "reward": "Unique Focus",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Protective Rune",
+    "Wisdom Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 186,
+   "reward": "Unique Crossbow",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Electrocuting Rune",
+    "Wisdom Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 187,
+   "reward": "Unique Bow",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Vision Rune",
+    "Wisdom Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 188,
+   "reward": "Healing Runes",
+   "rewardHref": "/us/Healing_Runes",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Electrocuting Rune",
+    "Prismatic Rune",
+    "Protective Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 189,
+   "reward": "Skyfall",
+   "rewardHref": "/us/Skyfall",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Celestial Rune",
+    "Protective Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 190,
+   "reward": "Triskelion Cascade",
+   "rewardHref": "/us/Triskelion_Cascade",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Celestial Rune",
+    "Stone Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 191,
+   "reward": "Runic Reprieve",
+   "rewardHref": "/us/Runic_Reprieve",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Prismatic Rune",
+    "Rebirth Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 192,
+   "reward": "Leylines",
+   "rewardHref": "/us/Leylines",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Celestial Rune",
+    "Rebirth Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 193,
+   "reward": "Animus Exchange",
+   "rewardHref": "/us/Animus_Exchange",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Prismatic Rune",
+    "Electrocuting Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv65-74",
+   "act": ""
+  },
+  {
+   "id": 194,
+   "reward": "Thaumaturgic Flux (Level 18)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_18%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 195,
+   "reward": "Thaumaturgic Flux (Level 17)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_17%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 196,
+   "reward": "Thaumaturgic Flux (Level 16)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_16%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 197,
+   "reward": "Thaumaturgic Flux (Level 15)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_15%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 198,
+   "reward": "Thaumaturgic Flux (Level 14)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_14%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 199,
+   "reward": "Thaumaturgic Flux (Level 13)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_13%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 200,
+   "reward": "Thaumaturgic Flux (Level 12)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_12%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 201,
+   "reward": "Thaumaturgic Flux (Level 11)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_11%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 202,
+   "reward": "Thaumaturgic Flux (Level 10)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_10%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 203,
+   "reward": "Thaumaturgic Flux (Level 9)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_9%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 204,
+   "reward": "Thaumaturgic Flux (Level 8)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_8%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 205,
+   "reward": "Thaumaturgic Flux (Level 7)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_7%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 206,
+   "reward": "Thaumaturgic Flux (Level 6)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_6%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 207,
+   "reward": "Thaumaturgic Flux (Level 5)",
+   "rewardHref": "Thaumaturgic_Flux_%28Level_5%29",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Ward Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 208,
+   "reward": "Orb of Alchemy",
+   "rewardHref": "Orb_of_Alchemy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Rebirth Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 209,
+   "reward": "Warding Rune of Nourishment",
+   "rewardHref": "Warding_Rune_of_Nourishment",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Stone Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 210,
+   "reward": "Warding Rune of Courage",
+   "rewardHref": "Warding_Rune_of_Courage",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Ward Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 211,
+   "reward": "Warding Rune of Desperation",
+   "rewardHref": "Warding_Rune_of_Desperation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Stone Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 212,
+   "reward": "Warding Rune of Disintegration",
+   "rewardHref": "Warding_Rune_of_Disintegration",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Stone Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 213,
+   "reward": "Warding Rune of Protection",
+   "rewardHref": "Warding_Rune_of_Protection",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Protective Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 214,
+   "reward": "Warding Rune of Reinforcement",
+   "rewardHref": "Warding_Rune_of_Reinforcement",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Ward Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 215,
+   "reward": "Verisium Pile",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "other",
+   "inputs": [
+    "Cyclonic Rune",
+    "Sky Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 216,
+   "reward": "Gemcutter's Prism",
+   "rewardHref": "Gemcutters_Prism",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Celestial Rune",
+    "Bond Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 217,
+   "reward": "Rain of Blades",
+   "rewardHref": "/us/Rain_of_Blades",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Sky Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 218,
+   "reward": "Runic Infusion",
+   "rewardHref": "/us/Runic_Infusion",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Electrocuting Rune",
+    "Sky Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 219,
+   "reward": "Runic Extraction",
+   "rewardHref": "/us/Runic_Extraction",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Sky Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 220,
+   "reward": "Fist Of Kalguur",
+   "rewardHref": "/us/Fist_Of_Kalguur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Bloodletting Rune",
+    "Sky Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 221,
+   "reward": "Wardbound Minions",
+   "rewardHref": "/us/Wardbound_Minions",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Sky Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 222,
+   "reward": "Voltaic Barrier",
+   "rewardHref": "/us/Voltaic_Barrier",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Ward Rune",
+    "Sky Rune",
+    "Lightning Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 223,
+   "reward": "Hollow Shell",
+   "rewardHref": "/us/Hollow_Shell",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Sky Rune",
+    "Earth Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 224,
+   "reward": "Explosive Transmutation",
+   "rewardHref": "/us/Explosive_Transmutation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Sky Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 225,
+   "reward": "Animus Splinters",
+   "rewardHref": "/us/Animus_Splinters",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Sky Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 226,
+   "reward": "Scouring Flame",
+   "rewardHref": "/us/Scouring_Flame",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Fire Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 227,
+   "reward": "Runeforged Blades",
+   "rewardHref": "/us/Runeforged_Blades",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Electrocuting Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 228,
+   "reward": "Verisium Manifestations",
+   "rewardHref": "/us/Verisium_Manifestations",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Rage Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 229,
+   "reward": "Powered by Verisium",
+   "rewardHref": "/us/Powered_by_Verisium",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Earth Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 230,
+   "reward": "Remnants of Kalguur",
+   "rewardHref": "/us/Remnants_of_Kalguur",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Tidal Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 231,
+   "reward": "Grim Pillars",
+   "rewardHref": "/us/Grim_Pillars",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Cold Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 232,
+   "reward": "Bitter Dead",
+   "rewardHref": "/us/Bitter_Dead",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Cold Rune",
+    "Ward Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 233,
+   "reward": "Concussive Runes",
+   "rewardHref": "/us/Concussive_Runes",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Prismatic Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 234,
+   "reward": "Conductive Runes",
+   "rewardHref": "/us/Conductive_Runes",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Lightning Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 235,
+   "reward": "Repulsion",
+   "rewardHref": "/us/Repulsion",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Earth Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 236,
+   "reward": "Frostflame Nova",
+   "rewardHref": "/us/Frostflame_Nova",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Cold Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 237,
+   "reward": "Fragments Of The Past",
+   "rewardHref": "/us/Fragments_Of_The_Past",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Tidal Rune",
+    "Lightning Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 238,
+   "reward": "Eternal March",
+   "rewardHref": "/us/Eternal_March",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Cold Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 239,
+   "reward": "Detonate Living",
+   "rewardHref": "/us/Detonate_Living",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Cold Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 240,
+   "reward": "Expansive Alloy",
+   "rewardHref": "Expansive_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Rebirth Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv30-74",
+   "act": "Act2"
+  },
+  {
+   "id": 241,
+   "reward": "Greater Orb of Transmutation",
+   "rewardHref": "Greater_Orb_of_Transmutation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Life Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 242,
+   "reward": "Glassblower's Bauble",
+   "rewardHref": "Glassblowers_Bauble",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Toxic Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 243,
+   "reward": "Greater Orb of Augmentation",
+   "rewardHref": "Greater_Orb_of_Augmentation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Momentum Rune",
+    "Life Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 244,
+   "reward": "Blacksmith's Whetstone",
+   "rewardHref": "Blacksmiths_Whetstone",
+   "rewardQty": 6,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Adaptive Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 245,
+   "reward": "Protective Alloy",
+   "rewardHref": "Protective_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Rebirth Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": "Act2"
+  },
+  {
+   "id": 246,
+   "reward": "Arcanist's Etcher",
+   "rewardHref": "Arcanists_Etcher",
+   "rewardQty": 6,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Adaptive Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 247,
+   "reward": "Armourer's Scrap",
+   "rewardHref": "Armourers_Scrap",
+   "rewardQty": 6,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Adaptive Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 248,
+   "reward": "Lesser Jeweller's Orb",
+   "rewardHref": "Lesser_Jewellers_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Arcane Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 249,
+   "reward": "Adaptive Alloy",
+   "rewardHref": "Adaptive_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Rebirth Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": "Act2"
+  },
+  {
+   "id": 250,
+   "reward": "Runic Alloy",
+   "rewardHref": "Runic_Alloy",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Rebirth Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": "Act2"
+  },
+  {
+   "id": 251,
+   "reward": "Regal Orb",
+   "rewardHref": "Regal_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Arcane Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 252,
+   "reward": "Chaos Orb",
+   "rewardHref": "Chaos_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Tidal Rune",
+    "Bloodletting Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 253,
+   "reward": "Exalted Orb",
+   "rewardHref": "Exalted_Orb",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Arcane Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 254,
+   "reward": "Artificer's Orb",
+   "rewardHref": "Artificers_Orb",
+   "rewardQty": 3,
+   "rewardKind": "item",
+   "inputs": [
+    "Stone Rune",
+    "Vision Rune",
+    "Prismatic Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 255,
+   "reward": "Unique Helmet",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Tempest Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 256,
+   "reward": "Unique Gloves",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Lightning Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 257,
+   "reward": "Unique Boots",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Lightning Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 258,
+   "reward": "Unique Body Armour",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "random-unique",
+   "inputs": [
+    "Celestial Rune",
+    "Prismatic Rune",
+    "Wisdom Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 259,
+   "reward": "Greater Charging Rune",
+   "rewardHref": "Greater_Charging_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Ward Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 260,
+   "reward": "Greater Ward Rune",
+   "rewardHref": "Greater_Ward_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Ward Rune",
+    "Lightning Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 261,
+   "reward": "Greater Stone Rune",
+   "rewardHref": "Greater_Stone_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Tidal Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 262,
+   "reward": "Greater Robust Rune",
+   "rewardHref": "Greater_Robust_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Vision Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 263,
+   "reward": "Greater Inspiration Rune",
+   "rewardHref": "Greater_Inspiration_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Electrocuting Rune",
+    "Protective Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 264,
+   "reward": "Greater Mind Rune",
+   "rewardHref": "Greater_Mind_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Fire Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 265,
+   "reward": "Greater Storm Rune",
+   "rewardHref": "Greater_Storm_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Cyclonic Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 266,
+   "reward": "Greater Rebirth Rune",
+   "rewardHref": "Greater_Rebirth_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Protective Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 267,
+   "reward": "Greater Body Rune",
+   "rewardHref": "Greater_Body_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Volcanic Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 268,
+   "reward": "Greater Resolve Rune",
+   "rewardHref": "Greater_Resolve_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Vision Rune",
+    "Earth Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 269,
+   "reward": "Greater Desert Rune",
+   "rewardHref": "Greater_Desert_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Cyclonic Rune",
+    "Earth Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 270,
+   "reward": "Greater Iron Rune",
+   "rewardHref": "Greater_Iron_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Cyclonic Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 271,
+   "reward": "Greater Adept Rune",
+   "rewardHref": "Greater_Adept_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Vision Rune",
+    "Lightning Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 272,
+   "reward": "Greater Glacial Rune",
+   "rewardHref": "Greater_Glacial_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Cyclonic Rune",
+    "Rage Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 273,
+   "reward": "Greater Vision Rune",
+   "rewardHref": "Greater_Vision_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Protective Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 274,
+   "reward": "Charging Rune",
+   "rewardHref": "Charging_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Tidal Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv30-74",
+   "act": ""
+  },
+  {
+   "id": 275,
+   "reward": "Blacksmith's Whetstone",
+   "rewardHref": "Blacksmiths_Whetstone",
+   "rewardQty": 4,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 276,
+   "reward": "Arcanist's Etcher",
+   "rewardHref": "Arcanists_Etcher",
+   "rewardQty": 4,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 277,
+   "reward": "Armourer's Scrap",
+   "rewardHref": "Armourers_Scrap",
+   "rewardQty": 4,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Adaptive Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 278,
+   "reward": "Regal Orb",
+   "rewardHref": "Regal_Orb",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 279,
+   "reward": "Gemcutter's Prism",
+   "rewardHref": "Gemcutters_Prism",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Sky Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 280,
+   "reward": "Glassblower's Bauble",
+   "rewardHref": "Glassblowers_Bauble",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Earth Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 281,
+   "reward": "Uncut Spirit Gem",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "other",
+   "inputs": [
+    "Prismatic Rune",
+    "Celestial Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 282,
+   "reward": "Runic Alloy",
+   "rewardHref": "Runic_Alloy",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Rebirth Rune"
+   ],
+   "level": "Lv15-16",
+   "act": "Act2"
+  },
+  {
+   "id": 283,
+   "reward": "Orb of Transmutation",
+   "rewardHref": "Orb_of_Transmutation",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 284,
+   "reward": "Orb of Augmentation",
+   "rewardHref": "Orb_of_Augmentation",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Prismatic Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 285,
+   "reward": "Artificer's Orb",
+   "rewardHref": "Artificers_Orb",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 286,
+   "reward": "Ward Rune",
+   "rewardHref": "Ward_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 287,
+   "reward": "Stone Rune",
+   "rewardHref": "Stone_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 288,
+   "reward": "Robust Rune",
+   "rewardHref": "Robust_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 289,
+   "reward": "Inspiration Rune",
+   "rewardHref": "Inspiration_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Electrocuting Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 290,
+   "reward": "Mind Rune",
+   "rewardHref": "Mind_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Volcanic Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 291,
+   "reward": "Storm Rune",
+   "rewardHref": "Storm_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 292,
+   "reward": "Rebirth Rune",
+   "rewardHref": "Rebirth_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 293,
+   "reward": "Body Rune",
+   "rewardHref": "Body_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Volcanic Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 294,
+   "reward": "Resolve Rune",
+   "rewardHref": "Resolve_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tidal Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 295,
+   "reward": "Desert Rune",
+   "rewardHref": "Desert_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rage Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 296,
+   "reward": "Iron Rune",
+   "rewardHref": "Iron_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Protective Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 297,
+   "reward": "Adept Rune",
+   "rewardHref": "Adept_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Vision Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 298,
+   "reward": "Glacial Rune",
+   "rewardHref": "Glacial_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Moon Rune",
+    "Cyclonic Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 299,
+   "reward": "Vision Rune",
+   "rewardHref": "Vision_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Vision Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 300,
+   "reward": "Lesser Charging Rune",
+   "rewardHref": "Lesser_Charging_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cyclonic Rune",
+    "Tidal Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 301,
+   "reward": "Lesser Ward Rune",
+   "rewardHref": "Lesser_Ward_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 302,
+   "reward": "Lesser Mind Rune",
+   "rewardHref": "Lesser_Mind_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 303,
+   "reward": "Lesser Body Rune",
+   "rewardHref": "Lesser_Body_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Stone Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 304,
+   "reward": "Lesser Stone Rune",
+   "rewardHref": "Lesser_Stone_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Stone Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 305,
+   "reward": "Lesser Robust Rune",
+   "rewardHref": "Lesser_Robust_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Fire Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 306,
+   "reward": "Lesser Inspiration Rune",
+   "rewardHref": "Lesser_Inspiration_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 307,
+   "reward": "Lesser Storm Rune",
+   "rewardHref": "Lesser_Storm_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 308,
+   "reward": "Lesser Rebirth Rune",
+   "rewardHref": "Lesser_Rebirth_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 309,
+   "reward": "Lesser Resolve Rune",
+   "rewardHref": "Lesser_Resolve_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 310,
+   "reward": "Lesser Desert Rune",
+   "rewardHref": "Lesser_Desert_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Fire Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 311,
+   "reward": "Lesser Iron Rune",
+   "rewardHref": "Lesser_Iron_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Stone Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 312,
+   "reward": "Lesser Adept Rune",
+   "rewardHref": "Lesser_Adept_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 313,
+   "reward": "Lesser Glacial Rune",
+   "rewardHref": "Lesser_Glacial_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Momentum Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 314,
+   "reward": "Lesser Vision Rune",
+   "rewardHref": "Lesser_Vision_Rune",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Rebirth Rune",
+    "Electrocuting Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 315,
+   "reward": "Blacksmith's Whetstone",
+   "rewardHref": "Blacksmiths_Whetstone",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Fire Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 316,
+   "reward": "Regal Orb",
+   "rewardHref": "Regal_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Moon Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 317,
+   "reward": "Arcanist's Etcher",
+   "rewardHref": "Arcanists_Etcher",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Lightning Rune",
+    "Arcane Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 318,
+   "reward": "Armourer's Scrap",
+   "rewardHref": "Armourers_Scrap",
+   "rewardQty": 2,
+   "rewardKind": "item",
+   "inputs": [
+    "Cold Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 319,
+   "reward": "Exalted Orb",
+   "rewardHref": "Exalted_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Adaptive Rune",
+    "Protective Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 320,
+   "reward": "Artificer's Orb",
+   "rewardHref": "Artificers_Orb",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Arcane Rune",
+    "Tempest Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 321,
+   "reward": "Uncut Support Gem",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "other",
+   "inputs": [
+    "Momentum Rune",
+    "Stone Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 322,
+   "reward": "Uncut Skill Gem",
+   "rewardHref": "",
+   "rewardQty": 1,
+   "rewardKind": "other",
+   "inputs": [
+    "Momentum Rune",
+    "Fire Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 323,
+   "reward": "Orb of Transmutation",
+   "rewardHref": "Orb_of_Transmutation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Cold Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  },
+  {
+   "id": 324,
+   "reward": "Orb of Augmentation",
+   "rewardHref": "Orb_of_Augmentation",
+   "rewardQty": 1,
+   "rewardKind": "item",
+   "inputs": [
+    "Tempest Rune",
+    "Lightning Rune"
+   ],
+   "level": "Lv15-16",
+   "act": ""
+  }
+ ]
+}

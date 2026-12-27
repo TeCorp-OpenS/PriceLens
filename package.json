@@ -1,0 +1,71 @@
+{
+  "name": "pricelens",
+  "productName": "PriceLens",
+  "version": "1.0.0",
+  "description": "PriceLens - overlay para consultar precos de runas e recompensas de Runeshape do Path of Exile 2 (poe.ninja + trade oficial + print/OCR)",
+  "author": "TeCorp-OpenS",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TeCorp-OpenS/PriceLens.git"
+  },
+  "homepage": "https://github.com/TeCorp-OpenS/PriceLens",
+  "main": "electron/main.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prestart": "node scripts/ensure-electron.js",
+    "start": "electron .",
+    "web": "node server/index.js",
+    "dataset": "node scripts/fetch-dataset.js",
+    "test": "node --test tests/unit.test.js",
+    "smoke": "node scripts/smoke.js",
+    "dist": "electron-builder --win zip --x64"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "io.github.tecorp-opens.pricelens",
+    "productName": "PriceLens",
+    "copyright": "Copyright © 2026 TeCorp-OpenS",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "shared/**/*",
+      "public/**/*",
+      "data/runeshape-combos.json",
+      "scripts/win-ocr.ps1",
+      "config.json",
+      "package.json",
+      "build/icon.ico",
+      "build/icon.png",
+      "build/tray.ico",
+      "LICENSE",
+      "README.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "PriceLens-${version}-win-${arch}.${ext}"
+    }
+  }
+}

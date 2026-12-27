@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 TeCorp-OpenS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+
+Aviso / Disclaimer
+
+PriceLens e um projeto de fa, gratuito, independente e sem fins lucrativos.
+Nao e afiliado, patrocinado, endossado ou associado a Grinding Gear Games.
+Path of Exile 2 e marca registrada da Grinding Gear Games.
+
+PriceLens is an independent, free fan project. It is not affiliated with,
+endorsed by, or associated with Grinding Gear Games. Path of Exile 2 is a
+trademark of Grinding Gear Games.
+
+Os dados de preco vem de APIs publicas de terceiros (poe.ninja, trade oficial
+da GGG e poe2db) e podem mudar sem aviso; os precos sao apenas referencia.
+O print/OCR le apenas o que esta visivel na tela no momento de cada
+acionamento manual, com processamento 100% local. Use por sua conta e risco
+e confira as regras vigentes da GGG.

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/history.json
+data/history.json.tmp
+data/window.json
+data/electron-profile/
+data/capture/
+data/samples/
+data/ocr-debug/
+*.log
+.env

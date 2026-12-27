@@ -1,0 +1,16 @@
+{
+  "port": 3217,
+  "host": "127.0.0.1",
+  "hotkey": "Control+Alt+D",
+  "toggleHotkey": "Control+Shift+D",
+  "printHotkey": "Control+Alt+S",
+  "defaultLeague": "",
+  "currency": "divine",
+  "pollMinutes": 10,
+  "tradeCacheMinutes": 10,
+  "tradeMaxListings": 8,
+  "tradeStatus": "online",
+  "tradeMinIntervalMs": 3200,
+  "poesessid": "",
+  "autoCheckUpdates": true
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <title>PriceLens · PoE 2</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="shell" class="shell">
+    <header class="topbar" id="topbar">
+      <div class="brand" title="Arraste para mover o overlay">
+        <img class="brand-img" src="/icon-64.png" alt="">
+        <span class="brand-name">PriceLens</span>
+        <span class="brand-sub">PoE 2 · Price Overlay</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-action="hide" id="btnHide" title="Esconder overlay (continua rodando na bandeja; o atalho de toggle traz de volta)" aria-label="Esconder">—</button>
+        <button class="icon-btn danger" data-action="quit" id="btnQuit" title="Sair do PriceLens" aria-label="Sair">⏻</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <select id="selLeague" title="Liga do PoE 2" aria-label="Liga"></select>
+      <div class="seg" id="segCurrency" role="group" aria-label="Moeda de exibição">
+        <button type="button" data-cur="divine" title="Mostrar preços em Divine">Divine</button>
+        <button type="button" data-cur="exalted" title="Mostrar preços em Exalted">Exalted</button>
+        <button type="button" data-cur="chaos" title="Mostrar preços em Chaos">Chaos</button>
+      </div>
+      <button class="icon-btn" data-action="refresh" id="btnRefresh" title="Atualizar preços do poe.ninja agora" aria-label="Atualizar">⟳</button>
+    </div>
+
+    <div class="searchbar">
+      <div class="search-input-wrap">
+        <input id="search" type="search" placeholder="Buscar runa, recompensa ou item do poe.ninja…" autocomplete="off" spellcheck="false" aria-label="Buscar item">
+        <div id="suggest" class="suggest" hidden></div>
+      </div>
+      <button class="btn" data-action="paste" id="btnPaste" title="Ler o item copiado no clipboard (Ctrl+C no jogo)">Colar</button>
+      <button class="btn btn-print" data-action="print" id="btnPrint" title="Tirar um print da tela e ler as recompensas do Runeshape visíveis no monitor">Print</button>
+    </div>
+
+    <div id="statusLine" class="statusline"></div>
+    <div id="updateBar" class="update-bar" hidden></div>
+
+    <nav class="tabs" aria-label="Views">
+      <button type="button" id="tabItem" data-tab="item">Preço do item</button>
+      <button type="button" id="tabPrint" data-tab="print">Do print</button>
+      <button type="button" id="tabTable" data-tab="table" class="active">Tabela de preços</button>
+      <button type="button" id="tabSettings" data-tab="settings" class="tab-settings" title="Configurações do PriceLens">⚙ Ajustes</button>
+    </nav>
+
+    <main id="main">
+      <!-- ============ VIEW: ITEM ============ -->
+      <section id="viewItem" class="view" hidden>
+        <div id="itemEmpty" class="empty">
+          <div class="empty-mark" aria-hidden="true">✦</div>
+          <p id="emptyHint"><strong>Copie um item no jogo</strong> (Ctrl+C) e aperte <kbd id="hintHotkey">Ctrl+D</kbd></p>
+          <p class="muted">ou busque pelo nome ali em cima. O card mostra o preço no poe.ninja, os anúncios do trade oficial, o gráfico de histórico e as receitas Runeshape do item.</p>
+        </div>
+
+        <div id="itemCard" hidden>
+          <div class="item-head">
+            <div class="item-title">
+              <h1 id="itemName"></h1>
+              <div id="itemBadges" class="badges"></div>
+            </div>
+          </div>
+
+          <div class="price-hero">
+            <div class="price-main"><span id="itemPrice"></span> <span class="unit" id="itemPriceUnit"></span></div>
+            <div class="price-alt" id="itemPriceAlt"></div>
+            <div class="price-meta" id="itemPriceMeta"></div>
+          </div>
+
+          <div class="chart-box">
+            <div class="box-head">
+              <span class="box-title" id="chartTitle">Histórico</span>
+              <span class="muted small" id="chartNote"></span>
+            </div>
+            <canvas id="chart" height="132"></canvas>
+            <div id="chartEmpty" class="muted small" hidden>Sem dados suficientes para o gráfico ainda.</div>
+          </div>
+
+          <div class="trade-box" id="tradeBox"></div>
+          <div class="recipes" id="recipesBox"></div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW: DO PRINT (OCR) ============ -->
+      <section id="viewPrint" class="view" hidden>
+        <div id="printBox"></div>
+      </section>
+
+      <!-- ============ VIEW: AJUSTES ============ -->
+      <section id="viewSettings" class="view" hidden>
+        <div id="settingsBox"></div>
+      </section>
+
+      <!-- ============ VIEW: TABELA ============ -->
+      <section id="viewTable" class="view">
+        <div class="table-toolbar">
+          <div id="filterChips" class="chips-filters"></div>
+          <span id="tableCount" class="muted small"></span>
+        </div>
+        <div class="table-wrap" id="tableWrap">
+          <table class="data-table" id="priceTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer"></footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/shared/item-text.js"></script>
+  <script src="/shared/reward-text.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
